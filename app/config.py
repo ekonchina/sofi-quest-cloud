@@ -76,8 +76,10 @@ class Config:
                 os.environ.get('QUEST_TURSO_DATABASE_URL') and os.environ.get('QUEST_TURSO_AUTH_TOKEN')
             ):
                 missing.append('QUEST_DATABASE_URL')
-            if cfg.codex_enabled and not os.environ.get('QUEST_CODEX_AUTH_JSON'):
-                missing.append('QUEST_CODEX_AUTH_JSON')
+            if cfg.codex_enabled and not (
+                os.environ.get('QUEST_CODEX_AUTH_JSON') or os.environ.get('QUEST_CODEX_AUTH_B64')
+            ):
+                missing.append('QUEST_CODEX_AUTH_B64')
             if missing:
                 raise ValueError('Облачный запуск: отсутствуют ' + ', '.join(missing))
             if cfg.local_access:

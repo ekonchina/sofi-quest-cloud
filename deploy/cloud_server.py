@@ -1,4 +1,5 @@
 """Run the complete game on Render, with durable state in Turso."""
+import base64
 import json
 import os
 from pathlib import Path
@@ -13,6 +14,8 @@ def main():
     os.environ['QUEST_HOST'] = '0.0.0.0'
     os.environ['QUEST_PORT'] = os.environ.get('PORT', '10000')
     auth = os.environ.get('QUEST_CODEX_AUTH_JSON', '')
+    if not auth and os.environ.get('QUEST_CODEX_AUTH_B64'):
+        auth = base64.b64decode(os.environ['QUEST_CODEX_AUTH_B64'], validate=True).decode()
     if auth:
         value = json.loads(auth)
         if not isinstance(value, dict):
