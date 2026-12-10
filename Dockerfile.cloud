@@ -1,0 +1,25 @@
+FROM node:24-bookworm-slim AS codex
+ARG CODEX_VERSION=0.163.0
+RUN npm install --global --omit=dev "@openai/codex@${CODEX_VERSION}"
+
+FROM python:3.11-slim-bookworm
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_DISABLE_PIP_VERSION_CHECK=1
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates libstdc++6 libatomic1 \
+    && rm -rf /var/lib/apt/lists/*
+COPY --from=codex /usr/local/bin/node /usr/local/bin/node
+COPY --from=codex /usr/local/lib/node_modules /usr/local/lib/node_modules
+RUN ln -s /usr/local/lib/node_modules/@openai/codex/bin/codex.js /usr/local/bin/codex
+WORKDIR /quest
+COPY app ./app
+COPY audio ./audio
+COPY materials/house ./materials/house
+COPY output/final ./output/final
+COPY deploy/cloud_server.py ./deploy/cloud_server.py
+COPY deploy/cloud-assets ./deploy/cloud-assets
+RUN chmod 0644 /quest/deploy/cloud-assets/*.json
+RUN pip install --no-cache-dir psycopg[binary]==3.2.12 \
+    && useradd --uid 10001 --create-home quest
+USER quest
+ENV HOME=/home/quest
+CMD ["python", "-m", "deploy.cloud_server"]

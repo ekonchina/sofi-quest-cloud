@@ -1,0 +1,12 @@
+.git
+.runtime
+.venv
+__pycache__
+*.pyc
+*.log
+docs
+tests
+scripts
+sources
+materials/legacy
+output/old

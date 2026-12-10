@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Все свёртки · подготовка — Квест для Софи</title>
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/preparation.css">
+<script src="/preparation.js" defer></script></head>
+<body class="preparation-page">
+<header><div><p class="eyebrow">КВЕСТ ДЛЯ СОФИ</p><h1>Все свёртки · подготовка</h1></div><a class="preparation-back" href="/">Вернуться к игре</a></header>
+<main>
+<section class="packing-intro"><h2>Собрать и проверить</h2><p>Пронумерованные свёртки, настоящие листы и карточки для сборки. Нажми на изображение, чтобы рассмотреть его крупно.</p><p class="muted">Карточка и роль — две стороны одной карточки. Правила расследования напечатать в четырёх экземплярах: по одному в каждый начальный набор.</p><div id="packing-sources" class="packing-sources"></div></section>
+<nav id="packing-nav" class="packing-nav" aria-label="Перейти к свёртку"></nav>
+<p id="packing-status" role="status">Загружаю состав свёртков…</p>
+<div id="packing-packages"></div>
+<section id="separate-papers" class="packing-separate" hidden><p class="eyebrow">СПРАВОЧНЫЕ МАТЕРИАЛЫ</p><h2>Тексты записей</h2><p class="muted">Справочные материалы, которые не нужно вкладывать в конверты.</p><div id="packing-separate-list"></div></section>
+</main>
+<dialog id="packing-viewer" aria-labelledby="packing-document-title"><div class="packing-viewer-head"><div><h2 id="packing-document-title"></h2><p id="packing-document-source" class="muted"></p></div><button id="packing-close" type="button">Закрыть</button></div><p id="packing-document-note" class="packing-note" hidden></p><a id="packing-document-pdf" target="_blank" rel="noopener">Открыть исходный PDF на этой странице</a><img id="packing-document-image" alt=""><p id="packing-image-error" role="alert" hidden>Изображение не загрузилось. Можно открыть исходный PDF.</p></dialog>
+<footer>Подготовка к игре · материалы доступны в пульте</footer>
+</body></html>

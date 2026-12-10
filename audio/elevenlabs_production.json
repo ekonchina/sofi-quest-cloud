@@ -1,0 +1,3042 @@
+{
+  "provider": "ElevenLabs",
+  "model": "Eleven v4",
+  "model_id": "eleven_v4",
+  "created": "2026-11-30",
+  "status": "complete",
+  "settings": {
+    "stability": 0.5,
+    "similarity": 0.75,
+    "clone_strength": 0,
+    "language": "Auto",
+    "format": "mp3_44100_128"
+  },
+  "authorization": "Пользователь выбрала ElevenLabs и мужского ведущего. Покупки и подписки не разрешены; использовать имеющиеся бесплатные кредиты.",
+  "cast": {
+    "host": {
+      "character": "Ведущий / Небесная канцелярия",
+      "gender": "male",
+      "voice": "Stanislav - Deep, Empathetic and Warm",
+      "tag": "[warm, measured]",
+      "voice_id": "ogi2DyUAKJb7CEdqqvlU"
+    },
+    "yin_yu": {
+      "character": "Инь Юй / неизвестный информатор",
+      "gender": "male",
+      "voice": "Ivan - Warm Russian Conversational",
+      "tag": "[calm, confidential]",
+      "voice_id": "DhwIuljOm695yhWY4OpF"
+    },
+    "hua_cheng": {
+      "character": "Хуа Чэн",
+      "gender": "male",
+      "voice": "Alex Bell - Deep and Confident",
+      "voice_id": "TUQNWEvVPBLzMBSVDPUA",
+      "tag": "[confident, amused]"
+    },
+    "pei_ming": {
+      "character": "Пэй Мин",
+      "gender": "male",
+      "voice": "Dmitry - Energetic and Confident",
+      "tag": "[warm, playful]",
+      "voice_id": "hU3rD0Yk7DoiYULTX1pD"
+    },
+    "he_xuan": {
+      "character": "Хэ Сюань",
+      "gender": "male",
+      "voice": "Mason - Confident, Calm and Engaging",
+      "tag": "[dry, calm]",
+      "voice_id": "huXlXYhtMIZkTYxM93t6"
+    },
+    "qi_rong": {
+      "character": "Ци Жун",
+      "gender": "male",
+      "voice": "Sergey - Rich, Engaging and Captivating",
+      "tag": "[irritated, controlled]",
+      "voice_id": "XuEV9VY3VUASYgJVNBh0"
+    },
+    "shi_qingxuan": {
+      "character": "Ши Цинсюань, женская форма",
+      "gender": "female",
+      "voice": "Rina - Soft , Clear and Comforting",
+      "tag": "[bright, playful]",
+      "voice_id": "ycbyWsnf4hqZgdpKHqiU"
+    },
+    "craftsman": {
+      "character": "Ремесленник",
+      "gender": "male",
+      "voice": "Kup - Natural Russian",
+      "tag": "[matter-of-fact, friendly]",
+      "voice_id": "RjY1wx8VeYo2R2WFDXfX"
+    },
+    "xie_lian": {
+      "character": "Се Лянь",
+      "gender": "male",
+      "voice": "Alex - Young, Calm, Resonant",
+      "tag": "[gentle, sincere]",
+      "voice_id": "4oaQiHBvA8CN7dnWTa1J"
+    }
+  },
+  "jobs": [
+    {
+      "id": "A01",
+      "role": "host",
+      "text": "Сегодня границы между тремя мирами открыты. Трём небожительницам надлежит принять свой истинный облик, а прекрасной невесте Софии предоставляется право посетить Небесные чертоги. Ваши одежды, артефакты и личные сокровища уже доставлены. Откройте свои сундуки.",
+      "synthesis_text": "[warm, measured] Сегодня границы между тремя мирами открыты. Трём небожительницам надлежит принять свой истинный облик, а прекрасной невесте Софии предоставляется право посетить Небесные чертоги. Ваши одежды, артефакты и личные сокровища уже доставлены. Откройте свои сундуки.",
+      "source_line": 170,
+      "kind": "main",
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "elevenlabs/main/A01_host.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_36_47_Stanislav - Deep, Empathetic and Warm_pvc_s50_sim75_v4.mp3",
+          "playback_file": "готовая_озвучка/Основные/A01_host.mp3",
+          "duration_seconds": 18.442449,
+          "bytes": 295958,
+          "sha256": "156a99f8c20c668a0580f71cd1108dcc93883880a0174cfc9c8d7b8abb771176",
+          "source_sha256": "e35d942c832b81b2afb7a344cd180c021e23101fcbe226ae23372bdc5d24a63e",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.45,
+            "true_peak_dbtp": -1.91,
+            "target_lufs": -18,
+            "gain_db": 4.31,
+            "peak_limiter": true
+          }
+        },
+        {
+          "take": 2,
+          "file": "elevenlabs/alternate/A01_host_take2.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_36_47_Stanislav - Deep, Empathetic and Warm_pvc_s50_sim75_v4 (1).mp3",
+          "playback_file": "запасные_дубли/Основные/A01_host.mp3",
+          "duration_seconds": 18.755918,
+          "bytes": 300973,
+          "sha256": "5f71a5b69c5483b9ac4443d8876da69e51f70afd80d9b682d284ab4ac9ca9850",
+          "source_sha256": "e45e8446df8ba20144c67990bc568f28091c6ca15ad54584111ce779cdac92dd",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.44,
+            "true_peak_dbtp": -2.01,
+            "target_lufs": -18,
+            "gain_db": 4.31,
+            "peak_limiter": true
+          }
+        }
+      ],
+      "generated_at": "2026-11-30T14:36:58.893Z"
+    },
+    {
+      "id": "A02",
+      "role": "host",
+      "text": "Есть три мира: небесный, смертный и призрачный. Небожители — боги со своими обязанностями. Призрачным городом правит Хуа Чэн, его знак — серебряные бабочки. Се Лянь — дорогой ему небожитель. Духовная сеть передаёт сообщения между мирами. Линвэнь ведёт архивы, Повелитель Ветра помогает с посланиями, Повелительница Дождя исследует предметы. Для расследования вам выдадут специальные правила. Знание истории не требуется.",
+      "synthesis_text": "[warm, measured] Есть три мира: небесный, смертный и призрачный. Небожители — боги со своими обязанностями. Призрачным городом правит Хуа Чэн, его знак — серебряные бабочки. Се Лянь — дорогой ему небожитель. Духовная сеть передаёт сообщения между мирами. Линвэнь ведёт архивы, Повелитель Ветра помогает с посланиями, Повелительница Дождя исследует предметы. Для расследования вам выдадут специальные правила. Знание истории не требуется.",
+      "source_line": 174,
+      "kind": "main",
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "elevenlabs/main/A02_host.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_33_44_Stanislav - Deep, Empathetic and Warm_pvc_s50_sim75_v4.mp3",
+          "playback_file": "готовая_озвучка/Основные/A02_host.mp3",
+          "duration_seconds": 31.399184,
+          "bytes": 503265,
+          "sha256": "54e078c9dd717613fbcca75f328fca2870c010d3aba1798c37562cd8c56d856b",
+          "source_sha256": "19326b2a17b2b4c4664d3a86cff9d3b5e811a78b2749a273e5946b9539c8ea78",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.45,
+            "true_peak_dbtp": -1.73,
+            "target_lufs": -18,
+            "gain_db": 4.01,
+            "peak_limiter": true
+          }
+        },
+        {
+          "take": 2,
+          "file": "elevenlabs/alternate/A02_host_take2.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_33_44_Stanislav - Deep, Empathetic and Warm_pvc_s50_sim75_v4 (1).mp3",
+          "playback_file": "запасные_дубли/Основные/A02_host.mp3",
+          "duration_seconds": 31.320816,
+          "bytes": 502012,
+          "sha256": "0de707cc07b4349b1c9d72002445bd3e885d0f8c0ba7fc28c5f887f770010136",
+          "source_sha256": "5c7da39da6be556caf7274af4ef9f7c088659adbbc05bf1522928d28025c32c2",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.44,
+            "true_peak_dbtp": -1.93,
+            "target_lufs": -18,
+            "gain_db": 3.7,
+            "peak_limiter": true
+          }
+        }
+      ],
+      "generated_at": "2026-11-30T14:34:00.955Z"
+    },
+    {
+      "id": "A03",
+      "role": "host",
+      "text": "Чрезвычайное происшествие! Из закрытого хранилища исчезло именное свадебное благословение прекрасной невесты Софии. Следов взлома нет. Назначается независимое расследование. Софии предоставлен доступ к материалам её дела. До установления фактов просим не объявлять войну Призрачному городу и не проливать духовные напитки на документы.",
+      "synthesis_text": "[serious, controlled] Чрезвычайное происшествие! Из закрытого хранилища исчезло именное свадебное благословение прекрасной невесты Софии. Следов взлома нет. Назначается независимое расследование. Софии предоставлен доступ к материалам её дела. До установления фактов просим не объявлять войну Призрачному городу и не проливать духовные напитки на документы.",
+      "source_line": 185,
+      "kind": "main",
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "elevenlabs/main/A03_host.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_34_01_Stanislav - Deep, Empathetic and Warm_pvc_s50_sim75_v4.mp3",
+          "playback_file": "готовая_озвучка/Основные/A03_host.mp3",
+          "duration_seconds": 22.047347,
+          "bytes": 353636,
+          "sha256": "d5e49db7372699a49a8b152884ad61bd5df332d5033771e04b57dd893cac15d8",
+          "source_sha256": "56acc3591e325ab9d87759fedf553294a10d3bf9c3d4ed1fbdf2fdd106ad48e8",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.45,
+            "true_peak_dbtp": -1.92,
+            "target_lufs": -18,
+            "gain_db": 3.5,
+            "peak_limiter": true
+          }
+        },
+        {
+          "take": 2,
+          "file": "elevenlabs/alternate/A03_host_take2.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_34_01_Stanislav - Deep, Empathetic and Warm_pvc_s50_sim75_v4 (1).mp3",
+          "playback_file": "запасные_дубли/Основные/A03_host.mp3",
+          "duration_seconds": 22.125714,
+          "bytes": 354890,
+          "sha256": "0e1039d0db1f85409ac9d3817c88962813623b6272eeb7bd6569fc99677503d8",
+          "source_sha256": "e06841f4fd7b73f6119446ea5fa0ca0d2c00d7bcbd8f9581a7a442dba27d99f3",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.44,
+            "true_peak_dbtp": -1.93,
+            "target_lufs": -18,
+            "gain_db": 3.79,
+            "peak_limiter": true
+          }
+        }
+      ],
+      "generated_at": "2026-11-30T14:34:11.936Z"
+    },
+    {
+      "id": "A04",
+      "role": "yin_yu",
+      "text": "Небожители, я слышал, что вас призвали найти пропавший свадебный свиток.\n\nЯ веду наблюдение за торговцами Призрачного города. Возможно, наши дела связаны.\n\nНо моё наблюдение заметили. Теперь меня преследуют, и продолжать проверку самому стало опасно. Мне нужна ваша помощь.\n\nВ вашем журнале архива есть запись о человеке в капюшоне. Он вышел с пакетом незадолго до того, как обнаружили пропажу свитка. Мой источник в архиве передал мне копию пропуска, по которому впустили этого человека, и архивную часть грузового талона на вынесенный пакет. Эти бумаги я приготовил для вас. Все эти бумаги ждут вас в запечатанном конверте со знаком убывающей луны.\n\nТам, где вещи кружатся без ветра и выходят чистыми, ищите мой конверт. Он спрятан позади.\n\nИ запомните: не всё, что выглядит подлинным, является таковым.\n\nМне пора. Я снова выйду на связь, когда смогу.",
+      "synthesis_text": "[calm, confidential] Небожители, я слышал, что вас призвали найти пропавший свадебный свиток.\n\nЯ веду наблюдение за торговцами Призрачного города. Возможно, наши дела связаны.\n\nНо моё наблюдение заметили. Теперь меня преследуют, и продолжать проверку самому стало опасно. Мне нужна ваша помощь.\n\nВ вашем журнале архива есть запись о человеке в капюшоне. Он вышел с пакетом незадолго до того, как обнаружили пропажу свитка. Мой источник в архиве передал мне копию пропуска, по которому впустили этого человека, и архивную часть грузового талона на вынесенный пакет. Эти бумаги я приготовил для вас. Все эти бумаги ждут вас в запечатанном конверте со знаком убывающей луны.\n\nТам, где вещи кружатся без ветра и выходят чистыми, ищите мой конверт. Он спрятан позади.\n\nИ запомните: не всё, что выглядит подлинным, является таковым.\n\nМне пора. Я снова выйду на связь, когда смогу.",
+      "source_line": 247,
+      "kind": "main",
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "elevenlabs/main/A04_yin_yu.mp3",
+          "source_filename": "ElevenLabs_2026-12-03T13_32_35_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4.mp3",
+          "playback_file": "готовая_озвучка/Основные/A04_yin_yu.mp3",
+          "bytes": 866890,
+          "sha256": "2d9ac19c5fd3ddd24c269750073d34de4805f5b8907324106f7cc8c50e637a37",
+          "source_sha256": "7b267da8177609efb2cc10cee3ed3dd66466c023a210c24b669476e696783f82",
+          "duration_seconds": 54.125714,
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1,
+            "bit_rate": "128000"
+          },
+          "loudness": {
+            "integrated_lufs": -18.45,
+            "true_peak_dbtp": -2.34,
+            "target_lufs": -18,
+            "target_true_peak_dbtp": -2,
+            "two_pass": true
+          },
+          "normalization": "two-pass loudnorm I=-18 TP=-2 LRA=11; mono; 44100 Hz; MP3 128k"
+        }
+      ],
+      "generated_at": "2026-12-03T13:35:51.929258+00:00",
+      "voice": "Ivan - Warm Russian Conversational",
+      "voice_id": "DhwIuljOm695yhWY4OpF",
+      "model": "Eleven v4",
+      "model_id": "eleven_v4",
+      "settings": {
+        "stability": 0.5,
+        "similarity": 0.75,
+        "clone_strength": 0
+      },
+      "previous_recording_archive": "audio/archive/A04-before-2026-12-03T13-35-48Z-7b267da817"
+    },
+    {
+      "id": "A05",
+      "role": "he_xuan",
+      "text": "До меня дошли сведения, что прекрасные девы намерены расследовать дело без нормального подношения. Считаю это недопустимым. Немедленно отправляйтесь готовить пир. Мясо, овощи и прочие яства приветствуются. Расследование может подождать. Мой аппетит — нет.",
+      "synthesis_text": "[dry, calm] До меня дошли сведения, что прекрасные девы намерены расследовать дело без нормального подношения. Считаю это недопустимым. Немедленно отправляйтесь готовить пир. Мясо, овощи и прочие яства приветствуются. Расследование может подождать. Мой аппетит — нет.",
+      "source_line": 264,
+      "kind": "main",
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "elevenlabs/main/A05_he_xuan.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_45_11_Mason - Confident, Calm and Engaging_pvc_s50_sim75_v4.mp3",
+          "playback_file": "готовая_озвучка/Основные/A05_he_xuan.mp3",
+          "duration_seconds": 18.285714,
+          "bytes": 293450,
+          "sha256": "e7593256d20cb84fe398f3b33c1f3df852fe59d12ba85ed66648e7bb6bf16e21",
+          "source_sha256": "009a9e1a9cdb871f7d4142d1dbd0cfb92601a5248bada504861e0b6800bd4655",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.44,
+            "true_peak_dbtp": -1.84,
+            "target_lufs": -18,
+            "gain_db": 3.76,
+            "peak_limiter": true
+          }
+        },
+        {
+          "take": 2,
+          "file": "elevenlabs/alternate/A05_he_xuan_take2.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_45_11_Mason - Confident, Calm and Engaging_pvc_s50_sim75_v4 (1).mp3",
+          "playback_file": "запасные_дубли/Основные/A05_he_xuan.mp3",
+          "duration_seconds": 17.946122,
+          "bytes": 288016,
+          "sha256": "00c22dd00a6f05242f4b0d6aed2054075fb200b816e66618c8fd6d714e411ad3",
+          "source_sha256": "f097dc1e917c0d8dfe4345e64bf74c0ab94ed3c6673ed2acf287357f8c662e18",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.45,
+            "true_peak_dbtp": -1.77,
+            "target_lufs": -18,
+            "gain_db": 3.64,
+            "peak_limiter": true
+          }
+        }
+      ],
+      "generated_at": "2026-11-30T14:45:20.881Z"
+    },
+    {
+      "id": "A06",
+      "role": "pei_ming",
+      "text": "Прекрасные девы, отложим дела государственной важности. Сегодня среди нас будущая невеста. За её счастье и чрезвычайно удачливого будущего супруга!",
+      "synthesis_text": "[chuckles] [warm, playful] Прекрасные девы, отложим дела государственной важности. Сегодня среди нас будущая невеста. За её счастье и чрезвычайно удачливого будущего супруга!",
+      "source_line": 268,
+      "kind": "main",
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "elevenlabs/main/A06_pei_ming.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_43_47_Dmitry - Energetic and Confident_pvc_s50_sim75_v4.mp3",
+          "playback_file": "готовая_озвучка/Основные/A06_pei_ming.mp3",
+          "duration_seconds": 11.467755,
+          "bytes": 184363,
+          "sha256": "e98a896efa529e54608134b6d41aebe1aa2c84a2b91b142823b80cd13cad6a66",
+          "source_sha256": "9f1615e908fba124c22aa1f5474ddf58149ddc284656e98edf13984fa40e1010",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.44,
+            "true_peak_dbtp": -1.95,
+            "target_lufs": -18,
+            "gain_db": 3.36,
+            "peak_limiter": true
+          }
+        },
+        {
+          "take": 2,
+          "file": "elevenlabs/alternate/A06_pei_ming_take2.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_43_47_Dmitry - Energetic and Confident_pvc_s50_sim75_v4 (1).mp3",
+          "playback_file": "запасные_дубли/Основные/A06_pei_ming.mp3",
+          "duration_seconds": 11.72898,
+          "bytes": 188542,
+          "sha256": "dd5a3b0bbe55bdc61230f2293636a1aa09d4f1a0fd8b1ac70cf602b55d5f9c9e",
+          "source_sha256": "4dc1bda3a42063596628814aab5358d75cc1081602df53fa821dd21d287ffb19",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.45,
+            "true_peak_dbtp": -1.83,
+            "target_lufs": -18,
+            "gain_db": 3.27,
+            "peak_limiter": true
+          }
+        }
+      ],
+      "generated_at": "2026-11-30T14:43:54.377Z"
+    },
+    {
+      "id": "A07",
+      "role": "yin_yu",
+      "text": "Прекрасная невеста, доставлен небесный свадебный дар, в котором заключены тысячи сверкающих частиц. Вместе с ним передан опечатанный документ. Осмотрите место, где хранятся духовные напитки. Ищите мой знак.",
+      "synthesis_text": "[calm, confidential] Прекрасная невеста, доставлен небесный свадебный дар, в котором заключены тысячи сверкающих частиц. Вместе с ним передан опечатанный документ. Осмотрите место, где хранятся духовные напитки. Ищите мой знак.",
+      "source_line": 272,
+      "kind": "main",
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "elevenlabs/main/A07_yin_yu.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_37_47_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4.mp3",
+          "playback_file": "готовая_озвучка/Основные/A07_yin_yu.mp3",
+          "duration_seconds": 14.027755,
+          "bytes": 225323,
+          "sha256": "de04eed75cf5e75272683b6a1c8a4e7347818efee18464f105b57edda9902c12",
+          "source_sha256": "62110b07c499fdde6779c084c9e17599108337d2d32da002b545c01cf8d0e609",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.01,
+            "true_peak_dbtp": -1.89,
+            "target_lufs": -18,
+            "gain_db": 5.89,
+            "peak_limiter": true
+          }
+        },
+        {
+          "take": 2,
+          "file": "elevenlabs/alternate/A07_yin_yu_take2.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_37_47_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4 (1).mp3",
+          "playback_file": "запасные_дубли/Основные/A07_yin_yu.mp3",
+          "duration_seconds": 14.027755,
+          "bytes": 225323,
+          "sha256": "69360aae12ed3f55b1245f47ad98aaf45e820ce47ee917ac5172058fc24307c7",
+          "source_sha256": "4d8a7e177e8c84c25803746471fcc6488d8a6e4d1d794c9b4fb50c7694bc238c",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.02,
+            "true_peak_dbtp": -1.91,
+            "target_lufs": -18,
+            "gain_db": 5.81,
+            "peak_limiter": true
+          }
+        }
+      ],
+      "generated_at": "2026-11-30T14:37:55.336Z"
+    },
+    {
+      "id": "A08",
+      "role": "yin_yu",
+      "text": "Теперь вы знаете, что в Призрачном городе торгуют сомнительными благословениями. Я проверяю торговую часть. Установите, где были подозреваемые и какие у них связи с мастерской. Не всякая ложь означает причастность к краже. Вы можете обращаться ко мне через духовную сеть в любой момент.",
+      "synthesis_text": "[calm, confidential] Теперь вы знаете, что в Призрачном городе торгуют сомнительными благословениями. Я проверяю торговую часть. Установите, где были подозреваемые и какие у них связи с мастерской. Не всякая ложь означает причастность к краже. Вы можете обращаться ко мне через духовную сеть в любой момент.",
+      "source_line": 283,
+      "kind": "main",
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "elevenlabs/main/A08_yin_yu.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_37_55_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4.mp3",
+          "playback_file": "готовая_озвучка/Основные/A08_yin_yu.mp3",
+          "duration_seconds": 16.927347,
+          "bytes": 271716,
+          "sha256": "64bca55905ce8328943cae254ad3e0e01b7a1961fa1ab3d3144c436745bbc730",
+          "source_sha256": "83c8107ccffa17440b512e01c829d6b1897b026914ff66cea4de690c1ad17b72",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.46,
+            "true_peak_dbtp": -1.93,
+            "target_lufs": -18,
+            "gain_db": 5.99,
+            "peak_limiter": true
+          }
+        },
+        {
+          "take": 2,
+          "file": "elevenlabs/alternate/A08_yin_yu_take2.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_37_55_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4 (1).mp3",
+          "playback_file": "запасные_дубли/Основные/A08_yin_yu.mp3",
+          "duration_seconds": 17.319184,
+          "bytes": 277985,
+          "sha256": "32ef84f34e2fc8d27e36676649d6e8ba0aed2eee4c93d2801bb9d3798abffca0",
+          "source_sha256": "f93d464cc3d1a1411166db35f43c5af54d8e714825646445c62da3a438d6878d",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.45,
+            "true_peak_dbtp": -1.91,
+            "target_lufs": -18,
+            "gain_db": 6.45,
+            "peak_limiter": true
+          }
+        }
+      ],
+      "generated_at": "2026-11-30T14:38:06.838Z"
+    },
+    {
+      "id": "A09",
+      "role": "hua_cheng",
+      "text": "Торговля под моим знаком? Какая наглость. Мои бабочки — не металлические украшения. В мастерской я заказывал фонарь, а не свадебные свитки. Никому не давал права обещать моё покровительство. В это время я был в Игорном доме. Запросите реестр мастерской, если вам интересно.",
+      "synthesis_text": "[confident, amused] Торговля под моим знаком? Какая наглость. Мои бабочки — не металлические украшения. В мастерской я заказывал фонарь, а не свадебные свитки. Никому не давал права обещать моё покровительство. В это время я был в Игорном доме. Запросите реестр мастерской, если вам интересно.",
+      "source_line": 287,
+      "kind": "main",
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "elevenlabs/main/A09_hua_cheng_workshop_v2.mp3",
+          "source_filename": "ElevenLabs_2026-12-07T00_36_03_Alex Bell - Deep and Confident_pvc_s50_sim75_v4.mp3",
+          "playback_file": "готовая_озвучка/Основные/A09_hua_cheng_workshop_v2.mp3",
+          "duration_seconds": 17.084082,
+          "bytes": 274224,
+          "sha256": "aaab4930bd04f9cfea1fb406eeb195295a3699fb2222eb5c8ae7beeecfe2c9df",
+          "source_sha256": "13b945aa3d62c91150de7a56ecea2955d4dfff7a58ce4a5d1474f2f126b6f087",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.46,
+            "true_peak_dbtp": -1.91,
+            "target_lufs": -18,
+            "gain_db": 5.43,
+            "peak_limiter": true
+          },
+          "revision_note": "реестр мастерской; оригинальная версия сохранена отдельно"
+        },
+        {
+          "take": 2,
+          "file": "elevenlabs/alternate/A09_hua_cheng_take2.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_43_05_Alex Bell - Deep and Confident_pvc_s50_sim75_v4 (1).mp3",
+          "playback_file": "запасные_дубли/Основные/A09_hua_cheng.mp3",
+          "duration_seconds": 17.319184,
+          "bytes": 277985,
+          "sha256": "e3a5ebdf91000e18565c1b19c784141a70f51a636b25ef199c719eff9b2bca69",
+          "source_sha256": "77e4a562a1a2e6cae52fb0b651aad3d21581ebc43bf3d3b766cf8289d3d4699a",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.04,
+            "true_peak_dbtp": -1.84,
+            "target_lufs": -18,
+            "gain_db": 5.78,
+            "peak_limiter": true
+          }
+        }
+      ],
+      "generated_at": "2026-11-30T14:43:13.735Z"
+    },
+    {
+      "id": "A10",
+      "role": "pei_ming",
+      "text": "Да, заходил в канцелярию по личному делу. Печать? Не припоминаю, чтобы брал её в руки. В хранилище точно не входил. После приёмной был на встрече. Имя дамы оставим в тайне. Невесте передайте: её будущему супругу чрезвычайно повезло.",
+      "synthesis_text": "[chuckles] [warm, playful] Да, заходил в канцелярию по личному делу. Печать? Не припоминаю, чтобы брал её в руки. В хранилище точно не входил. После приёмной был на встрече. Имя дамы оставим в тайне. Невесте передайте: её будущему супругу чрезвычайно повезло.",
+      "source_line": 290,
+      "kind": "main",
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "elevenlabs/main/A10_pei_ming.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_43_54_Dmitry - Energetic and Confident_pvc_s50_sim75_v4.mp3",
+          "playback_file": "готовая_озвучка/Основные/A10_pei_ming.mp3",
+          "duration_seconds": 17.632653,
+          "bytes": 283001,
+          "sha256": "f36243fee7ef6d47323eaaaef2c671d55dca0205b7a766b459bf9b185d8bcd9b",
+          "source_sha256": "624ecdf07f90d9898925280dc529f3af4977be524a19bad4f617fbead88936ad",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.45,
+            "true_peak_dbtp": -1.88,
+            "target_lufs": -18,
+            "gain_db": 3.63,
+            "peak_limiter": true
+          }
+        },
+        {
+          "take": 2,
+          "file": "elevenlabs/alternate/A10_pei_ming_take2.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_43_54_Dmitry - Energetic and Confident_pvc_s50_sim75_v4 (1).mp3",
+          "playback_file": "запасные_дубли/Основные/A10_pei_ming.mp3",
+          "duration_seconds": 16.927347,
+          "bytes": 271716,
+          "sha256": "9780a7770486acd1ad9ee13821e18e98a7c11d95d1768a4cb94393c7ba448be8",
+          "source_sha256": "d494ed23059af13bf5103cee664b5475af17809a67935090b77796571b0ec7ef",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.45,
+            "true_peak_dbtp": -1.97,
+            "target_lufs": -18,
+            "gain_db": 3.58,
+            "peak_limiter": true
+          }
+        }
+      ],
+      "generated_at": "2026-11-30T14:44:03.489Z"
+    },
+    {
+      "id": "A11",
+      "role": "he_xuan",
+      "text": "Да, заходил к мастеру на восточной улице. Забирал кольцо, которое заказал раньше. Потом отправился ужинать. Можете посмотреть счёт. Нет, тридцать два блюда не основание подозревать меня в краже.",
+      "synthesis_text": "[dry, calm] Да, заходил к мастеру на восточной улице. Забирал кольцо, которое заказал раньше. Потом отправился ужинать. Можете посмотреть счёт. Нет, тридцать два блюда не основание подозревать меня в краже.",
+      "source_line": 293,
+      "kind": "main",
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "elevenlabs/main/A11_he_xuan.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_45_21_Mason - Confident, Calm and Engaging_pvc_s50_sim75_v4.mp3",
+          "playback_file": "готовая_озвучка/Основные/A11_he_xuan.mp3",
+          "duration_seconds": 13.244082,
+          "bytes": 212784,
+          "sha256": "c011bd0bd5f9be07a33caab1e19bc9be2a339c98a0b82d187b69d9ff6088d5fa",
+          "source_sha256": "65be4df5a88a1ad93b7cb3f2a29e85c4f47790fb343859328a62a63c354d8ffc",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.47,
+            "true_peak_dbtp": -1.93,
+            "target_lufs": -18,
+            "gain_db": 4.32,
+            "peak_limiter": true
+          }
+        },
+        {
+          "take": 2,
+          "file": "elevenlabs/alternate/A11_he_xuan_take2.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_45_21_Mason - Confident, Calm and Engaging_pvc_s50_sim75_v4 (1).mp3",
+          "playback_file": "запасные_дубли/Основные/A11_he_xuan.mp3",
+          "duration_seconds": 13.479184,
+          "bytes": 216545,
+          "sha256": "3988098e979b59e8e33f2eb52a4c18c3e6848f1721eb8f68de1c96c3a1e958c6",
+          "source_sha256": "2e525551a41b17a8169f248ccbdfb73410cd8321a50e505611f1c764de5a5523",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.45,
+            "true_peak_dbtp": -2.07,
+            "target_lufs": -18,
+            "gain_db": 3.83,
+            "peak_limiter": false
+          }
+        }
+      ],
+      "generated_at": "2026-11-30T14:45:29.070Z"
+    },
+    {
+      "id": "A12",
+      "role": "qi_rong",
+      "text": "Опять ваши небесные придурки! Я в архив не ходил, печатей не трогал, никаких грузов не отправлял. Весь вечер был у себя. Бабочки? Ну и спрашивайте своего красного выскочку. И не смейте присылать мне ещё один бланк!",
+      "synthesis_text": "[irritated, controlled] Опять ваши небесные придурки! Я в архив не ходил, печатей не трогал, никаких грузов не отправлял. Весь вечер был у себя. Бабочки? Ну и спрашивайте своего красного выскочку. И не смейте присылать мне ещё один бланк!",
+      "source_line": 296,
+      "kind": "main",
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "elevenlabs/main/A12_qi_rong.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_46_24_Sergey - Rich, Engaging and Captivating_pvc_s50_sim75_v4.mp3",
+          "playback_file": "готовая_озвучка/Основные/A12_qi_rong.mp3",
+          "duration_seconds": 15.229388,
+          "bytes": 244549,
+          "sha256": "fa598a6f4d4a35d649417d701cff3cc9a0ac74229afe46555c21a5fa8b3e5a79",
+          "source_sha256": "82be23b2862251916ada91b10fd3fe524e7b0f29ccc613d57c788c7546363209",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.45,
+            "true_peak_dbtp": -1.86,
+            "target_lufs": -18,
+            "gain_db": 2.65,
+            "peak_limiter": true
+          }
+        },
+        {
+          "take": 2,
+          "file": "elevenlabs/alternate/A12_qi_rong_take2.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_46_24_Sergey - Rich, Engaging and Captivating_pvc_s50_sim75_v4 (1).mp3",
+          "playback_file": "запасные_дубли/Основные/A12_qi_rong.mp3",
+          "duration_seconds": 15.307755,
+          "bytes": 245803,
+          "sha256": "9299238767094c63591dcdb03d3ebf31cef8538b495c82cc3dcfd18c7a9a7ec4",
+          "source_sha256": "c86d7f5b4fc3f33c168bb1cbcea25011d29e6c77bccdde9c31fc67309b9d0d80",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.45,
+            "true_peak_dbtp": -1.87,
+            "target_lufs": -18,
+            "gain_db": 2.22,
+            "peak_limiter": true
+          }
+        }
+      ],
+      "generated_at": "2026-11-30T14:46:33.436Z"
+    },
+    {
+      "id": "A13",
+      "role": "yin_yu",
+      "text": "Прекрасная невеста, в канцелярии удалось установить личность заявителя. Он согласился выйти с вами на духовную связь. Полагаю, его голос тебе знаком. Передаю связь.",
+      "synthesis_text": "[calm, confidential] Прекрасная невеста, в канцелярии удалось установить личность заявителя. Он согласился выйти с вами на духовную связь. Полагаю, его голос тебе знаком. Передаю связь.",
+      "source_line": 316,
+      "kind": "main",
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "elevenlabs/main/A13_yin_yu.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_38_22_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4.mp3",
+          "playback_file": "готовая_озвучка/Основные/A13_yin_yu.mp3",
+          "duration_seconds": 10.605714,
+          "bytes": 170570,
+          "sha256": "fedc0236fa15f939e544e637eea7109100b9cbe3fbe009c6c88593d325e29bba",
+          "source_sha256": "bdac422fbad9c0b948ac0a25ada23bd3ba53768d09999110f2e63e5035990bce",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.47,
+            "true_peak_dbtp": -1.9,
+            "target_lufs": -18,
+            "gain_db": 4.74,
+            "peak_limiter": true
+          }
+        },
+        {
+          "take": 2,
+          "file": "elevenlabs/alternate/A13_yin_yu_take2.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_38_22_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4 (1).mp3",
+          "playback_file": "запасные_дубли/Основные/A13_yin_yu.mp3",
+          "duration_seconds": 10.605714,
+          "bytes": 170570,
+          "sha256": "f85faa79904eae727cf8232445e14e2c94244738f0da621b13a12d5bed720a9d",
+          "source_sha256": "f7f2d0702253cacbad7cc27bd41480a9986197a7db81ea01de791b05edc42e9e",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.46,
+            "true_peak_dbtp": -1.9,
+            "target_lufs": -18,
+            "gain_db": 4.26,
+            "peak_limiter": true
+          }
+        }
+      ],
+      "generated_at": "2026-11-30T14:38:30.081Z"
+    },
+    {
+      "id": "A15",
+      "role": "pei_ming",
+      "text": "Прекрасная невеста, в убежище доставлен деликатный свадебный дар из Призрачного города. Найдите на карте знак двойного счастья. Содержимое рекомендую изучать без лишних свидетелей. В наружном кармане вас ждёт документ для расследования.",
+      "synthesis_text": "[chuckles] [warm, playful] Прекрасная невеста, в убежище доставлен деликатный свадебный дар из Призрачного города. Найдите на карте знак двойного счастья. Содержимое рекомендую изучать без лишних свидетелей. В наружном кармане вас ждёт документ для расследования.",
+      "source_line": 327,
+      "kind": "main",
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "elevenlabs/main/A15_pei_ming.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_44_03_Dmitry - Energetic and Confident_pvc_s50_sim75_v4.mp3",
+          "playback_file": "готовая_озвучка/Основные/A15_pei_ming.mp3",
+          "duration_seconds": 15.804082,
+          "bytes": 253744,
+          "sha256": "3d3439c2d55e7e7ee081efb0106c020789e4c1298e0b3cae9a7783de778c2dec",
+          "source_sha256": "fa0ddd36566577e90f5f511d95240d356ec865f78df269ebda40d5a5dd8e4b1b",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.46,
+            "true_peak_dbtp": -1.9,
+            "target_lufs": -18,
+            "gain_db": 3.46,
+            "peak_limiter": true
+          }
+        },
+        {
+          "take": 2,
+          "file": "elevenlabs/alternate/A15_pei_ming_take2.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_44_03_Dmitry - Energetic and Confident_pvc_s50_sim75_v4 (1).mp3",
+          "playback_file": "запасные_дубли/Основные/A15_pei_ming.mp3",
+          "duration_seconds": 15.386122,
+          "bytes": 247056,
+          "sha256": "bf9147d2dce7c69aeea1d1f75aefb688740b20b850d92531d775456c47ce65ce",
+          "source_sha256": "195a312c04802eb50f3ee2eed15b565372448a06213acb7b12d1a63130587898",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.44,
+            "true_peak_dbtp": -3.47,
+            "target_lufs": -18,
+            "gain_db": 3.4,
+            "peak_limiter": false
+          }
+        }
+      ],
+      "generated_at": "2026-11-30T14:44:12.247Z"
+    },
+    {
+      "id": "A16",
+      "role": "host",
+      "text": "Для невесты Софии поступил эликсир очарования из Призрачного города. Применять исключительно наружно. Небесная канцелярия за последствия головокружительного аромата ответственности не несёт. Ищите там, где приготовлены ваши полотенца.",
+      "synthesis_text": "[warm, measured] Для невесты Софии поступил эликсир очарования из Призрачного города. Применять исключительно наружно. Небесная канцелярия за последствия головокружительного аромата ответственности не несёт. Ищите там, где приготовлены ваши полотенца.",
+      "source_line": 334,
+      "kind": "main",
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "elevenlabs/main/A16_host.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_35_19_Stanislav - Deep, Empathetic and Warm_pvc_s50_sim75_v4.mp3",
+          "playback_file": "готовая_озвучка/Основные/A16_host.mp3",
+          "duration_seconds": 15.072653,
+          "bytes": 242041,
+          "sha256": "d2523955707304d18f523588ceb7a5070992c0c13fb3448e2e7c34c10cf76c30",
+          "source_sha256": "7359ca2a74074d673873a45b078df9ad9873f184cd64efafd8fc244bc229c69f",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.47,
+            "true_peak_dbtp": -2.08,
+            "target_lufs": -18,
+            "gain_db": 4.1,
+            "peak_limiter": false
+          }
+        },
+        {
+          "take": 2,
+          "file": "elevenlabs/alternate/A16_host_take2.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_35_19_Stanislav - Deep, Empathetic and Warm_pvc_s50_sim75_v4 (1).mp3",
+          "playback_file": "запасные_дубли/Основные/A16_host.mp3",
+          "duration_seconds": 15.56898,
+          "bytes": 249982,
+          "sha256": "a3839428f236f7f00e4be72c6298c3efb68258bb7a6a416099cc4265a7364f71",
+          "source_sha256": "aea3e17f64c797b347f9b986339eb25b9191b245a9e0fb012e2708cb94fd5aa0",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.45,
+            "true_peak_dbtp": -1.83,
+            "target_lufs": -18,
+            "gain_db": 3.89,
+            "peak_limiter": true
+          }
+        }
+      ],
+      "generated_at": "2026-11-30T14:35:28.835Z"
+    },
+    {
+      "id": "A17",
+      "role": "host",
+      "text": "Софи и её спутницы! По случаю свадьбы Небесная канцелярия объявляет перерыв в расследовании. Для вас приготовлен Небесный источник. Служебные бумаги извольте оставить на берегу. Если кто-нибудь из небожителей вздумает вас побеспокоить, я лично попрошу его подождать до вашего возвращения.",
+      "synthesis_text": "Софи и её спутницы! По случаю свадьбы Небесная канцелярия объявляет перерыв в расследовании. Для вас приготовлен Небесный источник. Служебные бумаги извольте оставить на берегу. Если кто-нибудь из небожителей вздумает вас побеспокоить, я лично попрошу его подождать до вашего возвращения.",
+      "source_line": 338,
+      "kind": "main",
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "elevenlabs/main/A17_herald_spring.mp3",
+          "playback_file": "готовая_озвучка/Основные/A17_herald_spring.mp3",
+          "source_filename": "ElevenLabs_2026-12-07T11_53_43_Stanislav - Deep, Empathetic and Warm_pvc_s50_sim75_v4.mp3",
+          "source_sha256": "0cb927e3cc1b3a3dfb61e2e22dc6af10599d341c0cecfbb68fcc0a9cbcc4c678",
+          "sha256": "3f08b4dcf321a684534f723b4ce581633dd12ce81d76cd45eb56f1aae9614e22",
+          "bytes": 321453,
+          "duration_seconds": 20.035918,
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1,
+            "bit_rate": "128000"
+          },
+          "loudness": {
+            "integrated_lufs": -18.68,
+            "true_peak_dbtp": -2.4,
+            "target_lufs": -18,
+            "target_true_peak_dbtp": -2,
+            "two_pass": true
+          }
+        }
+      ],
+      "generated_at": "2026-12-07T11:53:43",
+      "voice": "Stanislav - Deep, Empathetic and Warm",
+      "voice_id": "ogi2DyUAKJb7CEdqqvlU"
+    },
+    {
+      "id": "A18",
+      "role": "yin_yu",
+      "text": "Мне удалось получить торговые записи, выписку из мастерской и перехват сообщения. Материалы лежат в закрытом архиве вашего убежища. Ключ передан Повелителю Ветра — осмотрите чехол веера. Подождите… кто здесь? Прерву связь и вернусь, как только смогу.",
+      "synthesis_text": "[quietly, tense] Мне удалось получить торговые записи, выписку из мастерской и перехват сообщения. Материалы лежат в закрытом архиве вашего убежища. Ключ передан Повелителю Ветра — осмотрите чехол веера. Подождите… кто здесь? Прерву связь и вернусь, как только смогу.",
+      "source_line": 346,
+      "kind": "main",
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "elevenlabs/main/A18_yin_yu.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_38_30_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4.mp3",
+          "playback_file": "готовая_озвучка/Основные/A18_yin_yu.mp3",
+          "duration_seconds": 16.509388,
+          "bytes": 265029,
+          "sha256": "96961be8bc1ddcfa2926fc0848916788b5693cec0153a0e44c2c7ad16427c968",
+          "source_sha256": "14b3f0d2c7ea6053cb2a5373b1f0841cdd870927d9d6737647fe075c74fc0c39",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.05,
+            "true_peak_dbtp": -1.89,
+            "target_lufs": -18,
+            "gain_db": 8.42,
+            "peak_limiter": true
+          }
+        },
+        {
+          "take": 2,
+          "file": "elevenlabs/alternate/A18_yin_yu_take2.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_38_30_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4 (1).mp3",
+          "playback_file": "запасные_дубли/Основные/A18_yin_yu.mp3",
+          "duration_seconds": 16.43102,
+          "bytes": 263775,
+          "sha256": "21f3911ff4b42a81ba3c128f254805e0ffed9d6854019624adfb8e99f4ded0bc",
+          "source_sha256": "4ba8be4b8f0fe4eb1078194ebd979c3e206c331e272009271b17fb4ca9d84a43",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.05,
+            "true_peak_dbtp": -1.91,
+            "target_lufs": -18,
+            "gain_db": 7.51,
+            "peak_limiter": true
+          }
+        }
+      ],
+      "generated_at": "2026-11-30T14:38:39.079Z"
+    },
+    {
+      "id": "A19",
+      "role": "craftsman",
+      "text": "Заказчик представился Фэном, лицо скрывал. Заказал двенадцать бабочек без магии, именно для бирок торговой партии номер двадцать четыре. Оплатил и забрал заказ по номеру квитанции. Настоящего имени я не знаю. Другие заказы в выписке подтверждены самими заказчиками и их квитанциями.",
+      "synthesis_text": "[matter-of-fact, friendly] Заказчик представился Фэном, лицо скрывал. Заказал двенадцать бабочек без магии, именно для бирок торговой партии номер двадцать четыре. Оплатил и забрал заказ по номеру квитанции. Настоящего имени я не знаю. Другие заказы в выписке подтверждены самими заказчиками и их квитанциями.",
+      "source_line": 379,
+      "kind": "main",
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "elevenlabs/main/A19_craftsman.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_46_41_Kup - Natural Russian _pvc_s50_sim75_v4.mp3",
+          "playback_file": "готовая_озвучка/Основные/A19_craftsman.mp3",
+          "duration_seconds": 17.867755,
+          "bytes": 286763,
+          "sha256": "a72caaf57dd3ac3bf106aecd28ca8fe427254ebd9eafeb74338e340f45069a1f",
+          "source_sha256": "d4f0d983ef00bc69239b4c41622c96460037e580e928a373262849ee567232a8",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.11,
+            "true_peak_dbtp": -1.76,
+            "target_lufs": -18,
+            "gain_db": 2.18,
+            "peak_limiter": true
+          }
+        },
+        {
+          "take": 2,
+          "file": "elevenlabs/alternate/A19_craftsman_take2.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_46_41_Kup - Natural Russian _pvc_s50_sim75_v4 (1).mp3",
+          "playback_file": "запасные_дубли/Основные/A19_craftsman.mp3",
+          "duration_seconds": 17.71102,
+          "bytes": 284255,
+          "sha256": "942361ea3497e110d47b30274a173e2c5dbb722b242aeaefd10283cd88da6f13",
+          "source_sha256": "11c4eb2b538f604dea22c880a1b7ab49e352545cde9805e72fb762e27c9cbc25",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.07,
+            "true_peak_dbtp": -1.76,
+            "target_lufs": -18,
+            "gain_db": 2.29,
+            "peak_limiter": true
+          }
+        }
+      ],
+      "generated_at": "2026-11-30T14:46:51.247Z"
+    },
+    {
+      "id": "A20",
+      "role": "yin_yu",
+      "text": "Я на связи. По вашей просьбе запрашиваю журнал грузового перехода и записи торгового наблюдения. В архиве несколько встреч у разных торговых точек. Передаю индекс. Сверьте место, время и условный знак. Затем разыщите нужную папку в убежище. Сами догадайтесь, как она связана с небесным архивом.",
+      "synthesis_text": "[calm, confidential] Я на связи. По вашей просьбе запрашиваю журнал грузового перехода и записи торгового наблюдения. В архиве несколько встреч у разных торговых точек. Передаю индекс. Сверьте место, время и условный знак. Затем разыщите нужную папку в убежище. Сами догадайтесь, как она связана с небесным архивом.",
+      "source_line": 413,
+      "kind": "main",
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "elevenlabs/main/A20_yin_yu.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_38_39_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4.mp3",
+          "playback_file": "готовая_озвучка/Основные/A20_yin_yu.mp3",
+          "duration_seconds": 18.755918,
+          "bytes": 300973,
+          "sha256": "d3686c49c3addda2549827da9200d2a656e9bed322f9adee56c7b858cc8c6119",
+          "source_sha256": "ee8b00dac3bfcdf24873c720f04fce34ebeb24b05bffe453a066845972c46b91",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.02,
+            "true_peak_dbtp": -1.88,
+            "target_lufs": -18,
+            "gain_db": 4.89,
+            "peak_limiter": true
+          }
+        },
+        {
+          "take": 2,
+          "file": "elevenlabs/alternate/A20_yin_yu_take2.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_38_39_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4 (1).mp3",
+          "playback_file": "запасные_дубли/Основные/A20_yin_yu.mp3",
+          "duration_seconds": 19.487347,
+          "bytes": 312676,
+          "sha256": "7dabecca6b4f2387e1726248a0b8ddc79b21ab492bd41157c4c1da50b292ac20",
+          "source_sha256": "ab98557d8c5674a011e2fbc577141287ec19fda4eb1c4aecee533a8a463b6679",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.48,
+            "true_peak_dbtp": -1.89,
+            "target_lufs": -18,
+            "gain_db": 4.83,
+            "peak_limiter": true
+          }
+        }
+      ],
+      "generated_at": "2026-11-30T14:38:49.357Z"
+    },
+    {
+      "id": "A21",
+      "role": "host",
+      "text": "Совет небожителей, материалы готовы к заключению. Кто проник в архив? Как он получил доступ? Кто управлял торговлей? Почему требовался именно новый свиток? Назовите доказательства, а не только имя.",
+      "synthesis_text": "[warm, measured] Совет небожителей, материалы готовы к заключению. Кто проник в архив? Как он получил доступ? Кто управлял торговлей? Почему требовался именно новый свиток? Назовите доказательства, а не только имя.",
+      "source_line": 477,
+      "kind": "main",
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "elevenlabs/main/A21_host.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_35_29_Stanislav - Deep, Empathetic and Warm_pvc_s50_sim75_v4.mp3",
+          "playback_file": "готовая_озвучка/Основные/A21_host.mp3",
+          "duration_seconds": 14.106122,
+          "bytes": 226576,
+          "sha256": "9e11abc8e6195b4022c1bc0c4fe82c36ee90ee9e655e61ef045748d220c11ef9",
+          "source_sha256": "d50fd12f7c584a2e9e74c5b6bcce78ad6608ddbf7d194e9ad49d4d83866f6c47",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.44,
+            "true_peak_dbtp": -1.92,
+            "target_lufs": -18,
+            "gain_db": 3.65,
+            "peak_limiter": true
+          }
+        },
+        {
+          "take": 2,
+          "file": "elevenlabs/alternate/A21_host_take2.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_35_29_Stanislav - Deep, Empathetic and Warm_pvc_s50_sim75_v4 (1).mp3",
+          "playback_file": "запасные_дубли/Основные/A21_host.mp3",
+          "duration_seconds": 14.027755,
+          "bytes": 225323,
+          "sha256": "4788e53e9166944cbb41a166b9ddb96ef2aac658b126e252d2fc3fe7490ab393",
+          "source_sha256": "43d607d43da2e9cea96d1602e9913da991291d6168198ac6eb5e71593e410a3e",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.45,
+            "true_peak_dbtp": -1.94,
+            "target_lufs": -18,
+            "gain_db": 3.57,
+            "peak_limiter": true
+          }
+        }
+      ],
+      "generated_at": "2026-11-30T14:35:37.477Z"
+    },
+    {
+      "id": "A22",
+      "role": "hua_cheng",
+      "text": "Признаю, Небесные чертоги оказались неожиданно сообразительными. Благодарю за прекращение торговли под моим именем. Для прекрасной невесты оставлено небольшое сокровище. Передаю карту. На этот раз отправлять подарок на экспертизу не требуется.",
+      "synthesis_text": "[confident, amused] Признаю, Небесные чертоги оказались неожиданно сообразительными. Благодарю за прекращение торговли под моим именем. Для прекрасной невесты оставлено небольшое сокровище. Передаю карту. На этот раз отправлять подарок на экспертизу не требуется.",
+      "source_line": 483,
+      "kind": "main",
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "elevenlabs/main/A22_hua_cheng.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_43_14_Alex Bell - Deep and Confident_pvc_s50_sim75_v4.mp3",
+          "playback_file": "готовая_озвучка/Основные/A22_hua_cheng.mp3",
+          "duration_seconds": 15.490612,
+          "bytes": 248728,
+          "sha256": "df16fe7158a883721c4e12b589f42663f58dcc78c8bd1e0981bdc021b5fdf86a",
+          "source_sha256": "316793b2b9dc4ba0bf9f01032cad40d53ecb76a1248033d22c066f971ab44c75",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.47,
+            "true_peak_dbtp": -1.71,
+            "target_lufs": -18,
+            "gain_db": 5.3,
+            "peak_limiter": true
+          }
+        },
+        {
+          "take": 2,
+          "file": "elevenlabs/alternate/A22_hua_cheng_take2.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_43_14_Alex Bell - Deep and Confident_pvc_s50_sim75_v4 (1).mp3",
+          "playback_file": "запасные_дубли/Основные/A22_hua_cheng.mp3",
+          "duration_seconds": 15.56898,
+          "bytes": 249982,
+          "sha256": "8d9cf538b15c36489c87bfc13d448b2b4320dee6289e020cdf20932bbb80faea",
+          "source_sha256": "fbab9803f8232ad5c38291164bde1c076edddde332627363aad59c6ef4da3dce",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.5,
+            "true_peak_dbtp": -1.81,
+            "target_lufs": -18,
+            "gain_db": 5.11,
+            "peak_limiter": true
+          }
+        }
+      ],
+      "generated_at": "2026-11-30T14:43:21.901Z"
+    },
+    {
+      "id": "A23",
+      "role": "yin_yu",
+      "text": "Позвольте представиться. Моё имя Инь Юй. Я служу господину Хуа Чэну. Торговое наблюдение началось с жалобы на лавку, а вы связали его с кражей. На складе несколько похожих отправлений. Выдачу образца мы приостановили ещё до встречи; пакет не вскрывали. Передаю опись и карту опечатанного хранилища. Опознайте оригинал и верните его законной владелице.",
+      "synthesis_text": "[calm, confidential] Позвольте представиться. Моё имя Инь Юй. Я служу господину Хуа Чэну. Торговое наблюдение началось с жалобы на лавку, а вы связали его с кражей. На складе несколько похожих отправлений. Выдачу образца мы приостановили ещё до встречи; пакет не вскрывали. Передаю опись и карту опечатанного хранилища. Опознайте оригинал и верните его законной владелице.",
+      "source_line": 487,
+      "kind": "main",
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "elevenlabs/main/A23_yin_yu.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_38_53_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4.mp3",
+          "playback_file": "готовая_озвучка/Основные/A23_yin_yu.mp3",
+          "duration_seconds": 22.674286,
+          "bytes": 363667,
+          "sha256": "7523ced8f2913b89de7aed3eda3171aa07cf42522659261ccb7998767196d741",
+          "source_sha256": "e5652ffbaa8992db61775a85c252fa69a9dcbe6e77cd0af57473d9a97000cef8",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.47,
+            "true_peak_dbtp": -1.88,
+            "target_lufs": -18,
+            "gain_db": 6.54,
+            "peak_limiter": true
+          }
+        },
+        {
+          "take": 2,
+          "file": "elevenlabs/alternate/A23_yin_yu_take2.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_38_53_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4 (1).mp3",
+          "playback_file": "запасные_дубли/Основные/A23_yin_yu.mp3",
+          "duration_seconds": 22.439184,
+          "bytes": 359905,
+          "sha256": "42340cdb60a1beab28d182d37efb13f95cf940703930980a77cbbcc8ae246200",
+          "source_sha256": "78187f39d7a5ee97cdf4223061425919e0dff8467e5d2371e1ca7c5f06576576",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.47,
+            "true_peak_dbtp": -1.9,
+            "target_lufs": -18,
+            "gain_db": 5.06,
+            "peak_limiter": true
+          }
+        }
+      ],
+      "generated_at": "2026-11-30T14:39:04.171Z"
+    },
+    {
+      "id": "A24",
+      "role": "hua_cheng",
+      "text": "Полагаю, теперь ясно, что собой представляла эта лавка. Новая партия подделок не увидит света, прежними продажами займётся канцелярия. Прекрасная невеста, ваше благословение опознано. Откройте хранилище по вычисленному коду. Остальные свадебные дары тоже ваши.",
+      "synthesis_text": "[confident, amused] Полагаю, теперь ясно, что собой представляла эта лавка. Новая партия подделок не увидит света, прежними продажами займётся канцелярия. Прекрасная невеста, ваше благословение опознано. Откройте хранилище по вычисленному коду. Остальные свадебные дары тоже ваши.",
+      "source_line": 527,
+      "kind": "main",
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "elevenlabs/main/A24_hua_cheng.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_43_22_Alex Bell - Deep and Confident_pvc_s50_sim75_v4.mp3",
+          "playback_file": "готовая_озвучка/Основные/A24_hua_cheng.mp3",
+          "duration_seconds": 17.554286,
+          "bytes": 281747,
+          "sha256": "c5c8f6f469e0710920cfda5e64f9084e33de7fd5cf1f4af2ef7f91ee0462197b",
+          "source_sha256": "dce3c3a44dc72882985160a574af97fe9e1dc01d78f0351759af7de553d8a5ca",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.5,
+            "true_peak_dbtp": -1.86,
+            "target_lufs": -18,
+            "gain_db": 4.82,
+            "peak_limiter": true
+          }
+        },
+        {
+          "take": 2,
+          "file": "elevenlabs/alternate/A24_hua_cheng_take2.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_43_22_Alex Bell - Deep and Confident_pvc_s50_sim75_v4 (1).mp3",
+          "playback_file": "запасные_дубли/Основные/A24_hua_cheng.mp3",
+          "duration_seconds": 18.050612,
+          "bytes": 289688,
+          "sha256": "da3cbad52932bc367d58dd39f7436beaeb010d2e38b242ca68b12adede74d648",
+          "source_sha256": "28b14b7ce99100dcc7de1bd7b76bef1c311995fa66f75d95f154d4debd02d0f8",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.45,
+            "true_peak_dbtp": -1.88,
+            "target_lufs": -18,
+            "gain_db": 5.5,
+            "peak_limiter": true
+          }
+        }
+      ],
+      "generated_at": "2026-11-30T14:43:30.795Z"
+    },
+    {
+      "id": "A25",
+      "role": "xie_lian",
+      "text": "Дорогая София. Сегодня рядом с тобой были люди, готовые ради твоего счастья бросить вызов небесам. Пусть и в браке рядом будет тот, с кем ты не побоишься пройти любой путь. И пусть остаются подруги, с которыми даже самый обычный вечер превращается в приключение. Счастья тебе и Максиму.",
+      "synthesis_text": "[gentle, sincere] Дорогая София. Сегодня рядом с тобой были люди, готовые ради твоего счастья бросить вызов небесам. Пусть и в браке рядом будет тот, с кем ты не побоишься пройти любой путь. И пусть остаются подруги, с которыми даже самый обычный вечер превращается в приключение. Счастья тебе и Максиму.",
+      "source_line": 533,
+      "kind": "main",
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "elevenlabs/main/A25_xie_lian.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_47_06_Alex - Young, Calm, Resonant_pvc_s50_sim75_v4.mp3",
+          "playback_file": "готовая_озвучка/Основные/A25_xie_lian.mp3",
+          "duration_seconds": 18.677551,
+          "bytes": 299719,
+          "sha256": "829515d139c4010192ddf4f68685462639ba8b51a07c8690c20e87726fca5fa6",
+          "source_sha256": "1dd88b8347411fac07e52ebbeb2129a11ce2025081e2ff9687525fc8c4ba13d0",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.47,
+            "true_peak_dbtp": -1.91,
+            "target_lufs": -18,
+            "gain_db": 5.93,
+            "peak_limiter": true
+          }
+        },
+        {
+          "take": 2,
+          "file": "elevenlabs/alternate/A25_xie_lian_take2.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_47_06_Alex - Young, Calm, Resonant_pvc_s50_sim75_v4 (1).mp3",
+          "playback_file": "запасные_дубли/Основные/A25_xie_lian.mp3",
+          "duration_seconds": 18.599184,
+          "bytes": 298465,
+          "sha256": "558a241247f97ad32d8c8045d34e2d095dc1537ec8a56ae8127a59902cb80255",
+          "source_sha256": "9fb5327d248f9dd20b7ba508627439d55c7c973b2b5449b0f5fbc2f01e4eb124",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.04,
+            "true_peak_dbtp": -1.87,
+            "target_lufs": -18,
+            "gain_db": 6.08,
+            "peak_limiter": true
+          }
+        }
+      ],
+      "generated_at": "2026-11-30T14:47:15.700Z"
+    },
+    {
+      "id": "A26",
+      "role": "host",
+      "text": "По итогам дела постановлено: Софию благословить, Максима беречь, подруг сохранить. Благодарим за службу. Возвращение в мир смертных разрешено.",
+      "synthesis_text": "[warm, measured] По итогам дела постановлено: Софию благословить, Максима беречь, подруг сохранить. Благодарим за службу. Возвращение в мир смертных разрешено.",
+      "source_line": 537,
+      "kind": "main",
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "elevenlabs/main/A26_host.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_36_59_Stanislav - Deep, Empathetic and Warm_pvc_s50_sim75_v4.mp3",
+          "playback_file": "готовая_озвучка/Основные/A26_host.mp3",
+          "duration_seconds": 10.997551,
+          "bytes": 176839,
+          "sha256": "5c38bac46fd0cdbd4df75d391f9b543d58daed5f6233221a18876069ea302f9e",
+          "source_sha256": "84e2874681f2e042367f1a4c0ae82df4ccf50c8bffc34b256327af2b26737a84",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.44,
+            "true_peak_dbtp": -1.91,
+            "target_lufs": -18,
+            "gain_db": 4.17,
+            "peak_limiter": true
+          }
+        },
+        {
+          "take": 2,
+          "file": "elevenlabs/alternate/A26_host_take2.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_36_59_Stanislav - Deep, Empathetic and Warm_pvc_s50_sim75_v4 (1).mp3",
+          "playback_file": "запасные_дубли/Основные/A26_host.mp3",
+          "duration_seconds": 10.840816,
+          "bytes": 174332,
+          "sha256": "4aac280886c4b78960c7dea352ccefd46f77d3aba9a3fc4da59fb7744a645266",
+          "source_sha256": "dc0b345e50ef70a431d874f88f1236381b5bf5d5a3784ef16e60c680cfd7e267",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.45,
+            "true_peak_dbtp": -1.88,
+            "target_lufs": -18,
+            "gain_db": 4.31,
+            "peak_limiter": true
+          }
+        }
+      ],
+      "generated_at": "2026-11-30T14:37:06.323Z"
+    },
+    {
+      "id": "A18_short",
+      "role": "yin_yu",
+      "text": "Архив подготовлен; ключ в чехле веера.",
+      "synthesis_text": "[calm] Архив подготовлен; ключ в чехле веера.",
+      "kind": "alternative",
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "elevenlabs/main/A18_short_yin_yu.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_39_04_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4.mp3",
+          "playback_file": "готовая_озвучка/Альтернатива_А18/A18_short_yin_yu.mp3",
+          "duration_seconds": 3.239184,
+          "bytes": 52705,
+          "sha256": "127482519cc1880cc4b831c04d01eaac7ab11cddc421f6e7490d7aa086bcfc80",
+          "source_sha256": "6797d3bf0febec7597e947686b2557421ffd52494af74442e8ad0533d6aa77a0",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.02,
+            "true_peak_dbtp": -1.92,
+            "target_lufs": -18,
+            "gain_db": 7.82,
+            "peak_limiter": true
+          }
+        },
+        {
+          "take": 2,
+          "file": "elevenlabs/alternate/A18_short_yin_yu_take2.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_39_04_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4 (1).mp3",
+          "playback_file": "запасные_дубли/Альтернатива_А18/A18_short_yin_yu.mp3",
+          "duration_seconds": 3.317551,
+          "bytes": 53959,
+          "sha256": "bdb13b492ba49b3ee19b87b6d6c13b6e0363499b66538030d2d4551d9a2edbb5",
+          "source_sha256": "d57f3f19c102eef05d315c7c5459a1ef3e0155bf2f714e94d53c1120548aaca8",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.01,
+            "true_peak_dbtp": -1.93,
+            "target_lufs": -18,
+            "gain_db": 8.58,
+            "peak_limiter": true
+          }
+        }
+      ],
+      "generated_at": "2026-11-30T14:39:10.782Z"
+    },
+    {
+      "id": "H01_L1",
+      "role": "yin_yu",
+      "text": "Похожие бумаги не всегда одинаковы.",
+      "synthesis_text": "[calm] Похожие бумаги не всегда одинаковы.",
+      "kind": "hint",
+      "task": "Пропуск",
+      "level": 1,
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "elevenlabs/hints/H01_L1_yin_yu.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_39_11_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4.mp3",
+          "playback_file": "готовая_озвучка/Подсказки/H01_L1_yin_yu.mp3",
+          "duration_seconds": 3.160816,
+          "bytes": 51452,
+          "sha256": "46699f07e7cf1cbd9d0fad6bf8ea3d36fe7ebc5028f6c8441426e7d5d0893a75",
+          "source_sha256": "1deb174d52434991c51af417ba66c65382ba69b90e30f64770ade4671b5f7f68",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.43,
+            "true_peak_dbtp": -3.38,
+            "target_lufs": -18,
+            "gain_db": 6.96,
+            "peak_limiter": false
+          }
+        },
+        {
+          "take": 2,
+          "file": "elevenlabs/alternate/H01_L1_yin_yu_take2.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_39_11_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4 (1).mp3",
+          "playback_file": "запасные_дубли/Подсказки/H01_L1_yin_yu.mp3",
+          "duration_seconds": 3.160816,
+          "bytes": 51452,
+          "sha256": "55e00d709a05bd54bc1ea9ec1159ff66ad17dcff975da17967a7d4f21bfe4904",
+          "source_sha256": "ba6c4658bc5e789fe6c3857c155d6420cb99dc7d2b6739c00dfba5d131dac688",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.45,
+            "true_peak_dbtp": -5.59,
+            "target_lufs": -18,
+            "gain_db": 5.96,
+            "peak_limiter": false
+          }
+        }
+      ],
+      "generated_at": "2026-11-30T14:39:16.747Z"
+    },
+    {
+      "id": "H01_L2",
+      "role": "yin_yu",
+      "text": "Сравните контрольный оттиск, допуск и право выноса.",
+      "synthesis_text": "[calm] Сравните контрольный оттиск, допуск и право выноса.",
+      "kind": "hint",
+      "task": "Пропуск",
+      "level": 2,
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "elevenlabs/hints/H01_L2_yin_yu.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_39_24_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4.mp3",
+          "playback_file": "готовая_озвучка/Подсказки/H01_L2_yin_yu.mp3",
+          "duration_seconds": 4.205714,
+          "bytes": 68170,
+          "sha256": "556be2a6f2a10965e50c745836b21f1b57e95749d9840d330aebe2c34dc5df2a",
+          "source_sha256": "5ad0780cea5d9a32e17283961a01808351336d07eadfbdbe6962e9b47c71bde7",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.06,
+            "true_peak_dbtp": -1.85,
+            "target_lufs": -18,
+            "gain_db": 6.17,
+            "peak_limiter": true
+          }
+        },
+        {
+          "take": 2,
+          "file": "elevenlabs/alternate/H01_L2_yin_yu_take2.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_39_24_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4 (1).mp3",
+          "playback_file": "запасные_дубли/Подсказки/H01_L2_yin_yu.mp3",
+          "duration_seconds": 4.127347,
+          "bytes": 66916,
+          "sha256": "f33a4749c8498ed919e67b055b2ea6efda9de1f14d1d16ef13f682bb0f03c6d3",
+          "source_sha256": "2646cabba5cb0e3a4cfea67196f98be4ad616c06431a178220bf1a4c711319ee",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.5,
+            "true_peak_dbtp": -1.85,
+            "target_lufs": -18,
+            "gain_db": 6.13,
+            "peak_limiter": true
+          }
+        }
+      ],
+      "generated_at": "2026-11-30T14:39:30.193Z"
+    },
+    {
+      "id": "H01_L3",
+      "role": "yin_yu",
+      "text": "Пропуск номер двадцать семь подделан: приёмную заменили архивом и добавили вынос. Печать была доступна между девятнадцатью часами восемью минутами и девятнадцатью часами восемнадцатью минутами.",
+      "synthesis_text": "[calm] Пропуск номер двадцать семь подделан: приёмную заменили архивом и добавили вынос. Печать была доступна между девятнадцатью часами восемью минутами и девятнадцатью часами восемнадцатью минутами.",
+      "kind": "hint",
+      "task": "Пропуск",
+      "level": 3,
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "elevenlabs/hints/H01_L3_yin_yu.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_39_30_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4.mp3",
+          "playback_file": "готовая_озвучка/Подсказки/H01_L3_yin_yu.mp3",
+          "duration_seconds": 12.042449,
+          "bytes": 193558,
+          "sha256": "78dd1bd352015f536bce196842eb3babbcc08167326437f0366ccb187acb2ebb",
+          "source_sha256": "96e3070657e68c8a1ce6f56b43ca4ad0008cb695fda15f2c14103ceebd266950",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.46,
+            "true_peak_dbtp": -1.89,
+            "target_lufs": -18,
+            "gain_db": 4.74,
+            "peak_limiter": true
+          }
+        },
+        {
+          "take": 2,
+          "file": "elevenlabs/alternate/H01_L3_yin_yu_take2.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_39_30_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4 (1).mp3",
+          "playback_file": "запасные_дубли/Подсказки/H01_L3_yin_yu.mp3",
+          "duration_seconds": 12.277551,
+          "bytes": 197319,
+          "sha256": "0b7f885887a707c475980377775be99b2b8ecb64fcc1a12f4c23552114087466",
+          "source_sha256": "68752f2035f53c53da0372d3563631ec9e386ef975e72710f8e88afb30dd943a",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.45,
+            "true_peak_dbtp": -1.82,
+            "target_lufs": -18,
+            "gain_db": 4.66,
+            "peak_limiter": true
+          }
+        }
+      ],
+      "generated_at": "2026-11-30T14:39:37.930Z"
+    },
+    {
+      "id": "H02_L1",
+      "role": "yin_yu",
+      "text": "Посмотрите на оборот.",
+      "synthesis_text": "[calm] Посмотрите на оборот.",
+      "kind": "hint",
+      "task": "Бабочка",
+      "level": 1,
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "elevenlabs/hints/H02_L1_yin_yu.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_39_38_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4.mp3",
+          "playback_file": "готовая_озвучка/Подсказки/H02_L1_yin_yu.mp3",
+          "duration_seconds": 1.724082,
+          "bytes": 28464,
+          "sha256": "cbb303389b6c21d0083c1e1d29de081422b0805ba87369a5b050708b8b45ba39",
+          "source_sha256": "0c36410a34ab233e898ba1e8a3c20444479ae394c51b390cd1b0b6e8555fbe30",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.45,
+            "true_peak_dbtp": -5.39,
+            "target_lufs": -18,
+            "gain_db": 5.25,
+            "peak_limiter": false
+          }
+        },
+        {
+          "take": 2,
+          "file": "elevenlabs/alternate/H02_L1_yin_yu_take2.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_39_38_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4 (1).mp3",
+          "playback_file": "запасные_дубли/Подсказки/H02_L1_yin_yu.mp3",
+          "duration_seconds": 1.724082,
+          "bytes": 28464,
+          "sha256": "698b5175f1de3e653471db7910d914459b8dd36f86d4e6f25d4ca2c19e989379",
+          "source_sha256": "7ae1b3b4149155ff18c339d70374380ae7049c50a23337ad3603027ff85189b4",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.43,
+            "true_peak_dbtp": -5.56,
+            "target_lufs": -18,
+            "gain_db": 5.52,
+            "peak_limiter": false
+          }
+        }
+      ],
+      "generated_at": "2026-11-30T14:39:43.444Z"
+    },
+    {
+      "id": "H02_L2",
+      "role": "yin_yu",
+      "text": "У Повелительницы Дождя есть особое освещение.",
+      "synthesis_text": "[calm] У Повелительницы Дождя есть особое освещение.",
+      "kind": "hint",
+      "task": "Бабочка",
+      "level": 2,
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "elevenlabs/hints/H02_L2_yin_yu.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_39_43_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4.mp3",
+          "playback_file": "готовая_озвучка/Подсказки/H02_L2_yin_yu.mp3",
+          "duration_seconds": 3.709388,
+          "bytes": 60229,
+          "sha256": "b523920d0fa6f5f1eedc9647394c91302396d84e342236cf9c93a1f074a0f763",
+          "source_sha256": "06625ecb0daada2ffeac5aae7154ccd909205a0bfb0ea1e69df07af877a15ce6",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.44,
+            "true_peak_dbtp": -2.7,
+            "target_lufs": -18,
+            "gain_db": 6.64,
+            "peak_limiter": false
+          }
+        },
+        {
+          "take": 2,
+          "file": "elevenlabs/alternate/H02_L2_yin_yu_take2.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_39_43_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4 (1).mp3",
+          "playback_file": "запасные_дубли/Подсказки/H02_L2_yin_yu.mp3",
+          "duration_seconds": 3.63102,
+          "bytes": 58975,
+          "sha256": "8b75bb5f3ed0781b69f2057635282d523225c4920814f6ea813f03d4b0c427c4",
+          "source_sha256": "36af2281693397bcce1bb3b013078365c7546eccc1f512f6ec3e5b4e6b502f83",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.45,
+            "true_peak_dbtp": -2.06,
+            "target_lufs": -18,
+            "gain_db": 7.0,
+            "peak_limiter": false
+          }
+        }
+      ],
+      "generated_at": "2026-11-30T14:39:55.081Z"
+    },
+    {
+      "id": "H02_L3",
+      "role": "yin_yu",
+      "text": "Метка — семнадцать. Запросите заключение экспертизы и заказ мастерской.",
+      "synthesis_text": "[calm] Метка — семнадцать. Запросите заключение экспертизы и заказ мастерской.",
+      "kind": "hint",
+      "task": "Бабочка",
+      "level": 3,
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "elevenlabs/hints/H02_L3_yin_yu.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_39_58_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4.mp3",
+          "playback_file": "готовая_озвучка/Подсказки/H02_L3_yin_yu.mp3",
+          "duration_seconds": 5.485714,
+          "bytes": 88650,
+          "sha256": "29539064745df51c5b70079dfc76924c557e4d50d27165c9c7de42f3e168605a",
+          "source_sha256": "4acc7948c3a1c5292bababdfad5f08dd3642c43a06e332871d13e2b38b7d7069",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.01,
+            "true_peak_dbtp": -1.89,
+            "target_lufs": -18,
+            "gain_db": 6.88,
+            "peak_limiter": true
+          }
+        },
+        {
+          "take": 2,
+          "file": "elevenlabs/alternate/H02_L3_yin_yu_take2.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_39_58_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4 (1).mp3",
+          "playback_file": "запасные_дубли/Подсказки/H02_L3_yin_yu.mp3",
+          "duration_seconds": 5.485714,
+          "bytes": 88650,
+          "sha256": "323e97b19f36cbb2d420aa5ffaf6ff3680c0b07dbe022d6b8cc40e6fcdfe77b2",
+          "source_sha256": "b0071216bf452901c469972f113ee07d28a5134e704049677aa5c49c3f20a1c1",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.47,
+            "true_peak_dbtp": -1.93,
+            "target_lufs": -18,
+            "gain_db": 5.74,
+            "peak_limiter": true
+          }
+        }
+      ],
+      "generated_at": "2026-11-30T14:40:04.008Z"
+    },
+    {
+      "id": "H03_L1",
+      "role": "yin_yu",
+      "text": "У разных документов есть общий номер партии.",
+      "synthesis_text": "[calm] У разных документов есть общий номер партии.",
+      "kind": "hint",
+      "task": "Торговля",
+      "level": 1,
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "elevenlabs/hints/H03_L1_yin_yu.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_40_04_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4.mp3",
+          "playback_file": "готовая_озвучка/Подсказки/H03_L1_yin_yu.mp3",
+          "duration_seconds": 3.317551,
+          "bytes": 53959,
+          "sha256": "475fbd93509f19957deb2a9855e4a2b72ad7f84b3330b8ea20bd63901cb61213",
+          "source_sha256": "aa7e9cc12e14197043d6ae49c4f28316b6dd7c59d396b00a30147daea0ab566c",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.45,
+            "true_peak_dbtp": -3.03,
+            "target_lufs": -18,
+            "gain_db": 4.08,
+            "peak_limiter": false
+          }
+        },
+        {
+          "take": 2,
+          "file": "elevenlabs/alternate/H03_L1_yin_yu_take2.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_40_04_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4 (1).mp3",
+          "playback_file": "запасные_дубли/Подсказки/H03_L1_yin_yu.mp3",
+          "duration_seconds": 3.395918,
+          "bytes": 55213,
+          "sha256": "5dc284013afe82cf4aabc1c2a12d605ff06278c2f3c2b41c943e27a3bdb79827",
+          "source_sha256": "e1450bed311efb046f88bdeda807f05508998522b396b1bfe3f29fb1ac405ae8",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.44,
+            "true_peak_dbtp": -4.06,
+            "target_lufs": -18,
+            "gain_db": 4.53,
+            "peak_limiter": false
+          }
+        }
+      ],
+      "generated_at": "2026-11-30T14:40:09.922Z"
+    },
+    {
+      "id": "H03_L2",
+      "role": "yin_yu",
+      "text": "Сопоставьте рекламную бирку, жалобу покупательницы, объявление о предзаказе и реестр мастерской.",
+      "synthesis_text": "[calm] Сопоставьте рекламную бирку, жалобу покупательницы, объявление о предзаказе и реестр мастерской.",
+      "kind": "hint",
+      "task": "Торговля",
+      "level": 2,
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "elevenlabs/hints/H03_L2_yin_yu.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_40_10_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4.mp3",
+          "playback_file": "готовая_озвучка/Подсказки/H03_L2_yin_yu.mp3",
+          "duration_seconds": 6.922449,
+          "bytes": 111638,
+          "sha256": "a366965f8d7f4a3c981f9ce718d5e9475139174f1eda3c033eaadad5d7b9ba1d",
+          "source_sha256": "f4d1df696e04a591974691f128d421f8698fe8b5de73ad2ba347587fb425c991",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.46,
+            "true_peak_dbtp": -2.33,
+            "target_lufs": -18,
+            "gain_db": 6.12,
+            "peak_limiter": false
+          }
+        },
+        {
+          "take": 2,
+          "file": "elevenlabs/alternate/H03_L2_yin_yu_take2.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_40_10_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4 (1).mp3",
+          "playback_file": "запасные_дубли/Подсказки/H03_L2_yin_yu.mp3",
+          "duration_seconds": 6.687347,
+          "bytes": 107876,
+          "sha256": "2c0d90d91975c1cbdf2a2a65b3cc87ec9db907161c7db2f644da7b142db7fbc6",
+          "source_sha256": "23aa1dfb3bd96be4ab615213b5f0b783f54e2f8bb0de207e83891e224eecf0bd",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.43,
+            "true_peak_dbtp": -3.0,
+            "target_lufs": -18,
+            "gain_db": 5.22,
+            "peak_limiter": false
+          }
+        }
+      ],
+      "generated_at": "2026-11-30T14:40:16.176Z"
+    },
+    {
+      "id": "H03_L3",
+      "role": "yin_yu",
+      "text": "Торговая партия номер двадцать четыре — новые подделки той же лавки. Заказ мастерской номер семнадцать — её бирки. Разрешения Хуа Чэна нет.",
+      "synthesis_text": "[calm] Торговая партия номер двадцать четыре — новые подделки той же лавки. Заказ мастерской номер семнадцать — её бирки. Разрешения Хуа Чэна нет.",
+      "kind": "hint",
+      "task": "Торговля",
+      "level": 3,
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "elevenlabs/hints/H03_L3_yin_yu.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_40_23_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4.mp3",
+          "playback_file": "готовая_озвучка/Подсказки/H03_L3_yin_yu.mp3",
+          "duration_seconds": 10.03102,
+          "bytes": 161375,
+          "sha256": "2f8b7610800955e6dfc33f02f41307a18b0b424cb6e1b32e56c5170ee7bee81f",
+          "source_sha256": "310a8306e9bcbdf1e5e705b0cf19e44009ca7b900de10c3f9862726ea71186f0",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.05,
+            "true_peak_dbtp": -1.84,
+            "target_lufs": -18,
+            "gain_db": 5.79,
+            "peak_limiter": true
+          }
+        },
+        {
+          "take": 2,
+          "file": "elevenlabs/alternate/H03_L3_yin_yu_take2.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_40_23_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4 (1).mp3",
+          "playback_file": "запасные_дубли/Подсказки/H03_L3_yin_yu.mp3",
+          "duration_seconds": 9.952653,
+          "bytes": 160121,
+          "sha256": "07de399aee843de60f46da7916dbf20d220e214976c8dc4315a068e6f5cc1381",
+          "source_sha256": "5c35d7c94529cbd5ea7ce8aa05a903d9c23cc900f3d9d5e1b264433a78de5de0",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.5,
+            "true_peak_dbtp": -1.9,
+            "target_lufs": -18,
+            "gain_db": 5.29,
+            "peak_limiter": true
+          }
+        }
+      ],
+      "generated_at": "2026-11-30T14:40:30.084Z"
+    },
+    {
+      "id": "H04_L1",
+      "role": "yin_yu",
+      "text": "Зачем им именно новый рисунок?",
+      "synthesis_text": "[calm] Зачем им именно новый рисунок?",
+      "kind": "hint",
+      "task": "Мотив",
+      "level": 1,
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "elevenlabs/hints/H04_L1_yin_yu.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_40_30_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4.mp3",
+          "playback_file": "готовая_озвучка/Подсказки/H04_L1_yin_yu.mp3",
+          "duration_seconds": 2.690612,
+          "bytes": 43928,
+          "sha256": "dd0af14699ccbed1639f80978c67a805fa6925784e1868a23625dbefe3dbd1a1",
+          "source_sha256": "67dc158bbddf3f1580b5849286797a374677b3bdcb0ad8d7308006dbaccceffb",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.45,
+            "true_peak_dbtp": -5.31,
+            "target_lufs": -18,
+            "gain_db": 6.54,
+            "peak_limiter": false
+          }
+        },
+        {
+          "take": 2,
+          "file": "elevenlabs/alternate/H04_L1_yin_yu_take2.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_40_30_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4 (1).mp3",
+          "playback_file": "запасные_дубли/Подсказки/H04_L1_yin_yu.mp3",
+          "duration_seconds": 2.847347,
+          "bytes": 46436,
+          "sha256": "c509f2a0a641121d3e16187744892bff4c3f16e97ebc1f9aa1acaf501e710bea",
+          "source_sha256": "a8cb4ecf2d7ad877d44d02e8979566acdd80e29c4365fd304b3b6bdb23f203ca",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.44,
+            "true_peak_dbtp": -5.81,
+            "target_lufs": -18,
+            "gain_db": 4.32,
+            "peak_limiter": false
+          }
+        }
+      ],
+      "generated_at": "2026-11-30T14:40:35.762Z"
+    },
+    {
+      "id": "H04_L2",
+      "role": "yin_yu",
+      "text": "Сравните условие предзаказа новой партии и график готовых свитков новой серии.",
+      "synthesis_text": "[calm] Сравните условие предзаказа новой партии и график готовых свитков новой серии.",
+      "kind": "hint",
+      "task": "Мотив",
+      "level": 2,
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "elevenlabs/hints/H04_L2_yin_yu.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_40_36_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4.mp3",
+          "playback_file": "готовая_озвучка/Подсказки/H04_L2_yin_yu.mp3",
+          "duration_seconds": 5.485714,
+          "bytes": 88650,
+          "sha256": "bb7f15d7b1a0292f15f2959101861ccb5f8dcd33f3668fb793973fcfdf6eb080",
+          "source_sha256": "41b58a294eab93abf2f978871ca5b2b87fd984f776891cb9cb94c434ffb64497",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.01,
+            "true_peak_dbtp": -1.9,
+            "target_lufs": -18,
+            "gain_db": 6.11,
+            "peak_limiter": true
+          }
+        },
+        {
+          "take": 2,
+          "file": "elevenlabs/alternate/H04_L2_yin_yu_take2.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_40_36_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4 (1).mp3",
+          "playback_file": "запасные_дубли/Подсказки/H04_L2_yin_yu.mp3",
+          "duration_seconds": 5.485714,
+          "bytes": 88650,
+          "sha256": "fa03e797ded9deeedba5642dd06099963f351a9d7ec673c75e4cad4b886b306e",
+          "source_sha256": "fcafc3ab80d03c1f937864bf3aedab4f3ef2e8b9043fea6e60c86bc977e51b5d",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.46,
+            "true_peak_dbtp": -1.91,
+            "target_lufs": -18,
+            "gain_db": 6.04,
+            "peak_limiter": true
+          }
+        }
+      ],
+      "generated_at": "2026-11-30T14:40:43.036Z"
+    },
+    {
+      "id": "H04_L3",
+      "role": "yin_yu",
+      "text": "Нужен единственный готовый образец новой серии — свиток Софии.",
+      "synthesis_text": "[calm] Нужен единственный готовый образец новой серии — свиток Софии.",
+      "kind": "hint",
+      "task": "Мотив",
+      "level": 3,
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "elevenlabs/hints/H04_L3_yin_yu.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_40_43_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4.mp3",
+          "playback_file": "готовая_озвучка/Подсказки/H04_L3_yin_yu.mp3",
+          "duration_seconds": 4.519184,
+          "bytes": 73185,
+          "sha256": "6b56ec20892b7bb43ac1a05e4aecdae2f6ba2ac7c972199ee557fa9bc31fac1e",
+          "source_sha256": "67efef67df70d782170d520466b828c4de9fd93afc97a18a426e473f2f1253ad",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.45,
+            "true_peak_dbtp": -1.9,
+            "target_lufs": -18,
+            "gain_db": 7.73,
+            "peak_limiter": true
+          }
+        },
+        {
+          "take": 2,
+          "file": "elevenlabs/alternate/H04_L3_yin_yu_take2.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_40_43_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4 (1).mp3",
+          "playback_file": "запасные_дубли/Подсказки/H04_L3_yin_yu.mp3",
+          "duration_seconds": 4.362449,
+          "bytes": 70678,
+          "sha256": "25a54b5b7677ae6761dc33a81fa9d1fc53d89001c98e672d8f8713f5ea553d3c",
+          "source_sha256": "833bc15eea1a837263b5140032e30c5e37a3f423e0c906a2369788e04369e60a",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.45,
+            "true_peak_dbtp": -3.12,
+            "target_lufs": -18,
+            "gain_db": 6.6,
+            "peak_limiter": false
+          }
+        }
+      ],
+      "generated_at": "2026-11-30T14:40:48.851Z"
+    },
+    {
+      "id": "H05_L1",
+      "role": "yin_yu",
+      "text": "Пломба важнее псевдонима.",
+      "synthesis_text": "[calm] Пломба важнее псевдонима.",
+      "kind": "hint",
+      "task": "Маршрут",
+      "level": 1,
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "elevenlabs/hints/H05_L1_yin_yu.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_40_52_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4.mp3",
+          "playback_file": "готовая_озвучка/Подсказки/H05_L1_yin_yu.mp3",
+          "duration_seconds": 2.690612,
+          "bytes": 43928,
+          "sha256": "f6043755a8a2c55658a57755eb84060e5fa4159daa212f67294ba453ed9b6518",
+          "source_sha256": "75a9f88406cf440e4db23b6cdca2ea8042aedff2d4470c299ee12751cc581fbc",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.44,
+            "true_peak_dbtp": -2.89,
+            "target_lufs": -18,
+            "gain_db": 5.44,
+            "peak_limiter": false
+          }
+        },
+        {
+          "take": 2,
+          "file": "elevenlabs/alternate/H05_L1_yin_yu_take2.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_40_52_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4 (1).mp3",
+          "playback_file": "запасные_дубли/Подсказки/H05_L1_yin_yu.mp3",
+          "duration_seconds": 2.690612,
+          "bytes": 43928,
+          "sha256": "f738c1d566e07ab49ad7a8fe058e1a8bb7c824a5f491c21c1bec533913b898ed",
+          "source_sha256": "7b50198c6443339e5727d599f2c84f297eca64780aa19db08bd692fce7d72685",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.47,
+            "true_peak_dbtp": -4.03,
+            "target_lufs": -18,
+            "gain_db": 5.49,
+            "peak_limiter": false
+          }
+        }
+      ],
+      "generated_at": "2026-11-30T14:40:58.657Z"
+    },
+    {
+      "id": "H05_L2",
+      "role": "yin_yu",
+      "text": "Сравните архивный корешок грузового талона и накладную.",
+      "synthesis_text": "[calm] Сравните архивный корешок грузового талона и накладную.",
+      "kind": "hint",
+      "task": "Маршрут",
+      "level": 2,
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "elevenlabs/hints/H05_L2_yin_yu.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_40_58_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4.mp3",
+          "playback_file": "готовая_озвучка/Подсказки/H05_L2_yin_yu.mp3",
+          "duration_seconds": 3.970612,
+          "bytes": 64408,
+          "sha256": "60a92381a6a63ad610d78c9ffdadd1be090751cc8a3315678566da088fd52ed2",
+          "source_sha256": "360c409f65aac26c16e9ebf66bd09795b822092ee2ec1751455be446d60e8f89",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.04,
+            "true_peak_dbtp": -1.9,
+            "target_lufs": -18,
+            "gain_db": 5.92,
+            "peak_limiter": true
+          }
+        },
+        {
+          "take": 2,
+          "file": "elevenlabs/alternate/H05_L2_yin_yu_take2.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_40_58_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4 (1).mp3",
+          "playback_file": "запасные_дубли/Подсказки/H05_L2_yin_yu.mp3",
+          "duration_seconds": 3.970612,
+          "bytes": 64408,
+          "sha256": "652c2dfad58066594fd8cb9cbac01d650471509a319d47fe4c4ca07d49dcbe19",
+          "source_sha256": "3696a64391b1dbca7c494faec713117c58d6964acfe5321cbca39c3a0d858759",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.47,
+            "true_peak_dbtp": -1.93,
+            "target_lufs": -18,
+            "gain_db": 5.49,
+            "peak_limiter": true
+          }
+        }
+      ],
+      "generated_at": "2026-11-30T14:41:04.526Z"
+    },
+    {
+      "id": "H05_L3",
+      "role": "yin_yu",
+      "text": "Пакет с пломбой номер девяносто четыре из архива принят как отправление ноль четыре один семь под именем Фэна. Но настоящее имя ещё не установлено.",
+      "synthesis_text": "[calm] Пакет с пломбой номер девяносто четыре из архива принят как отправление ноль четыре один семь под именем Фэна. Но настоящее имя ещё не установлено.",
+      "kind": "hint",
+      "task": "Маршрут",
+      "level": 3,
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "elevenlabs/hints/H05_L3_yin_yu.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_41_04_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4.mp3",
+          "playback_file": "готовая_озвучка/Подсказки/H05_L3_yin_yu.mp3",
+          "duration_seconds": 9.639184,
+          "bytes": 155105,
+          "sha256": "447fef970b7d6b0d740ff41a1b2ab7337e564930a550cac9f5fe42e2a59797b2",
+          "source_sha256": "12b1fa97f7a89f760360a640d288a864550500850fabf2b9cf5fb5fb03425c31",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.47,
+            "true_peak_dbtp": -1.95,
+            "target_lufs": -18,
+            "gain_db": 4.77,
+            "peak_limiter": true
+          }
+        },
+        {
+          "take": 2,
+          "file": "elevenlabs/alternate/H05_L3_yin_yu_take2.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_41_04_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4 (1).mp3",
+          "playback_file": "запасные_дубли/Подсказки/H05_L3_yin_yu.mp3",
+          "duration_seconds": 9.325714,
+          "bytes": 150090,
+          "sha256": "da69c59ba0d9e782c3751dc7a82af2c947a0653a9322c06cd9b49e9ac7ede3d0",
+          "source_sha256": "5a02ea986aba549fe36d3f39d02e73962457a3507feb6a07eddecbea3b35eaa4",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.44,
+            "true_peak_dbtp": -1.95,
+            "target_lufs": -18,
+            "gain_db": 4.59,
+            "peak_limiter": true
+          }
+        }
+      ],
+      "generated_at": "2026-11-30T14:41:11.253Z"
+    },
+    {
+      "id": "H06_L1",
+      "role": "yin_yu",
+      "text": "Первая цифра — строка.",
+      "synthesis_text": "[calm] Первая цифра — строка.",
+      "kind": "hint",
+      "task": "Шифр",
+      "level": 1,
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "elevenlabs/hints/H06_L1_yin_yu.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_41_11_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4.mp3",
+          "playback_file": "готовая_озвучка/Подсказки/H06_L1_yin_yu.mp3",
+          "duration_seconds": 2.429388,
+          "bytes": 39749,
+          "sha256": "6db750c4653d1538c40f9c642b85382001a400b94e61cb5afa43fec73b99c5d7",
+          "source_sha256": "3df145b0ffc14bac9a4e63ed65e6a8e3ee18a06bb2d4a04ee5e3c32e32b73ae3",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.46,
+            "true_peak_dbtp": -2.23,
+            "target_lufs": -18,
+            "gain_db": 5.24,
+            "peak_limiter": false
+          }
+        },
+        {
+          "take": 2,
+          "file": "elevenlabs/alternate/H06_L1_yin_yu_take2.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_41_11_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4 (1).mp3",
+          "playback_file": "запасные_дубли/Подсказки/H06_L1_yin_yu.mp3",
+          "duration_seconds": 2.272653,
+          "bytes": 37241,
+          "sha256": "2f5876d7aab5a5e795fe6ccf3ee4c73844e9ffcab72e5529a588b1fe59756ca7",
+          "source_sha256": "188c67accb35b4bc1b891c55ab9f7d8aa2e66c5eb9d43b7b2693ae88e17fcaac",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.01,
+            "true_peak_dbtp": -1.93,
+            "target_lufs": -18,
+            "gain_db": 3.88,
+            "peak_limiter": true
+          }
+        }
+      ],
+      "generated_at": "2026-11-30T14:41:17.703Z"
+    },
+    {
+      "id": "H06_L2",
+      "role": "yin_yu",
+      "text": "Один один — образец. Один три — на.",
+      "synthesis_text": "[calm] Один один — образец. Один три — на.",
+      "kind": "hint",
+      "task": "Шифр",
+      "level": 2,
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "elevenlabs/hints/H06_L2_yin_yu.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_41_34_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4.mp3",
+          "playback_file": "готовая_озвучка/Подсказки/H06_L2_yin_yu.mp3",
+          "duration_seconds": 3.866122,
+          "bytes": 62736,
+          "sha256": "4ed76ddf7f1492174c57d3953eac043512583347f52442eac9820b80e063983b",
+          "source_sha256": "2c83a29c6343e4e84f122757dd9a76635c121a8a93aa97248eb8239c95199fcf",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.17,
+            "true_peak_dbtp": -1.88,
+            "target_lufs": -18,
+            "gain_db": 6.48,
+            "peak_limiter": true
+          }
+        },
+        {
+          "take": 2,
+          "file": "elevenlabs/alternate/H06_L2_yin_yu_take2.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_41_34_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4 (1).mp3",
+          "playback_file": "запасные_дубли/Подсказки/H06_L2_yin_yu.mp3",
+          "duration_seconds": 3.787755,
+          "bytes": 61483,
+          "sha256": "fb85c425867aafb53ff4295efdcda521d8d528723be26ec00ff628370ee1ed64",
+          "source_sha256": "7f89f14ccf90d160c577609ac269998cc76b588c2d4d5ba2881295dae8c62a06",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.14,
+            "true_peak_dbtp": -1.86,
+            "target_lufs": -18,
+            "gain_db": 6.9,
+            "peak_limiter": true
+          }
+        }
+      ],
+      "generated_at": "2026-11-30T14:41:40.648Z"
+    },
+    {
+      "id": "H06_L3",
+      "role": "yin_yu",
+      "text": "Образец на складе. Встреча: Северная арка, девятнадцать часов пятьдесят пять минут, два колокольчика.",
+      "synthesis_text": "[calm] Образец на складе. Встреча: Северная арка, девятнадцать часов пятьдесят пять минут, два колокольчика.",
+      "kind": "hint",
+      "task": "Шифр",
+      "level": 3,
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "elevenlabs/hints/H06_L3_yin_yu.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_41_40_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4.mp3",
+          "playback_file": "готовая_озвучка/Подсказки/H06_L3_yin_yu.mp3",
+          "duration_seconds": 7.314286,
+          "bytes": 117907,
+          "sha256": "17e88ec76c9490a6b76cc011d99f853e00d49027f4778c219d052a399991ebbe",
+          "source_sha256": "9f9d6fc86e8c79bc6e83eac2e80c3cb46e10126cf15e76eae099bf6de0710859",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.11,
+            "true_peak_dbtp": -1.84,
+            "target_lufs": -18,
+            "gain_db": 7.89,
+            "peak_limiter": true
+          }
+        },
+        {
+          "take": 2,
+          "file": "elevenlabs/alternate/H06_L3_yin_yu_take2.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_41_40_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4 (1).mp3",
+          "playback_file": "запасные_дубли/Подсказки/H06_L3_yin_yu.mp3",
+          "duration_seconds": 7.47102,
+          "bytes": 120415,
+          "sha256": "033db4e0934a576a5bb9f6c62eda4b663663b4217f2d34778090aad15cd8a30d",
+          "source_sha256": "3392a65ef1f1f1371e513fc392556d5c4d415c9eadce6bbda3f8022e1a675a3e",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.17,
+            "true_peak_dbtp": -1.71,
+            "target_lufs": -18,
+            "gain_db": 7.89,
+            "peak_limiter": true
+          }
+        }
+      ],
+      "generated_at": "2026-11-30T14:41:47.743Z"
+    },
+    {
+      "id": "H07_L1",
+      "role": "yin_yu",
+      "text": "В индексе три признака.",
+      "synthesis_text": "[calm] В индексе три признака.",
+      "kind": "hint",
+      "task": "Встреча",
+      "level": 1,
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "elevenlabs/hints/H07_L1_yin_yu.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_41_48_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4.mp3",
+          "playback_file": "готовая_озвучка/Подсказки/H07_L1_yin_yu.mp3",
+          "duration_seconds": 2.194286,
+          "bytes": 35987,
+          "sha256": "7b3ad9952a5c4390548b1c68b257e7753d5efb220329f6d5a160130d51dcf2f4",
+          "source_sha256": "c1c997ff52d0adbd137719f4288de16a12596ab857c7a3612b7661372ea66d84",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.43,
+            "true_peak_dbtp": -4.57,
+            "target_lufs": -18,
+            "gain_db": 4.33,
+            "peak_limiter": false
+          }
+        },
+        {
+          "take": 2,
+          "file": "elevenlabs/alternate/H07_L1_yin_yu_take2.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_41_48_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4 (1).mp3",
+          "playback_file": "запасные_дубли/Подсказки/H07_L1_yin_yu.mp3",
+          "duration_seconds": 2.272653,
+          "bytes": 37241,
+          "sha256": "3594e647d647b4a0e598f99d85662d452d39b4887b5f188e21bc4df8e3c4acf5",
+          "source_sha256": "8838419014338c7fe70f40ecfec29632f0d486c7ab15c6dae23686c940aaa03d",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.43,
+            "true_peak_dbtp": -4.52,
+            "target_lufs": -18,
+            "gain_db": 4.18,
+            "peak_limiter": false
+          }
+        }
+      ],
+      "generated_at": "2026-11-30T14:41:52.979Z"
+    },
+    {
+      "id": "H07_L2",
+      "role": "yin_yu",
+      "text": "Найдите совпадение места, времени и знака.",
+      "synthesis_text": "[calm] Найдите совпадение места, времени и знака.",
+      "kind": "hint",
+      "task": "Встреча",
+      "level": 2,
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "elevenlabs/hints/H07_L2_yin_yu.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_41_53_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4.mp3",
+          "playback_file": "готовая_озвучка/Подсказки/H07_L2_yin_yu.mp3",
+          "duration_seconds": 3.787755,
+          "bytes": 61483,
+          "sha256": "c7eb39e67f4cb7dbbfbab03f8ef62c3369b1974b4dbd5828490f8256534f75e4",
+          "source_sha256": "8ef7f1f660b9d50d28fe7d05968ed699a584d851af647eb744e4b12155d388f4",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.45,
+            "true_peak_dbtp": -3.73,
+            "target_lufs": -18,
+            "gain_db": 5.48,
+            "peak_limiter": false
+          }
+        },
+        {
+          "take": 2,
+          "file": "elevenlabs/alternate/H07_L2_yin_yu_take2.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_41_53_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4 (1).mp3",
+          "playback_file": "запасные_дубли/Подсказки/H07_L2_yin_yu.mp3",
+          "duration_seconds": 3.787755,
+          "bytes": 61483,
+          "sha256": "0da93450d719f0ab1717c62db8f5b35d7dfc0d19acdc4756f146786c10987321",
+          "source_sha256": "38cf8402a5f42f703928c155899fa163589403d8b478ad918cc8ef57f17b92cf",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.43,
+            "true_peak_dbtp": -3.97,
+            "target_lufs": -18,
+            "gain_db": 5.71,
+            "peak_limiter": false
+          }
+        }
+      ],
+      "generated_at": "2026-11-30T14:41:59.623Z"
+    },
+    {
+      "id": "H07_L3",
+      "role": "yin_yu",
+      "text": "Нужна запись встречи номер три. Сверьтесь с её ориентиром в вашем индексе.",
+      "synthesis_text": "[calm] Нужна запись встречи номер три. Сверьтесь с её ориентиром в вашем индексе.",
+      "kind": "hint",
+      "task": "Встреча",
+      "level": 3,
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "elevenlabs/hints/H07_L3_yin_yu.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_42_02_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4.mp3",
+          "playback_file": "готовая_озвучка/Подсказки/H07_L3_yin_yu.mp3",
+          "duration_seconds": 5.067755,
+          "bytes": 81963,
+          "sha256": "2fceb16094bfe8a6ba1d632a9079c36238906f86b2a741e8a531b1100b3e49a9",
+          "source_sha256": "f70cc3e2bfebe618db7703c86da6de95bdff1f2d06f9db0cb957aa12a752e6b0",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.45,
+            "true_peak_dbtp": -4.06,
+            "target_lufs": -18,
+            "gain_db": 4.44,
+            "peak_limiter": false
+          }
+        },
+        {
+          "take": 2,
+          "file": "elevenlabs/alternate/H07_L3_yin_yu_take2.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_42_02_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4 (1).mp3",
+          "playback_file": "запасные_дубли/Подсказки/H07_L3_yin_yu.mp3",
+          "duration_seconds": 4.989388,
+          "bytes": 80709,
+          "sha256": "3b9b2c61bba6f7d5c1ea13a07e4265862260bfcdcde801a379865692a5bd4585",
+          "source_sha256": "924ed8208606441700e76999a2e4a93d1de2a3315d24b5f8063e90848690b0ae",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.44,
+            "true_peak_dbtp": -3.21,
+            "target_lufs": -18,
+            "gain_db": 4.2,
+            "peak_limiter": false
+          }
+        }
+      ],
+      "generated_at": "2026-11-30T14:42:08.852Z"
+    },
+    {
+      "id": "H08_L1",
+      "role": "yin_yu",
+      "text": "Талон можно передать.",
+      "synthesis_text": "[calm] Талон можно передать.",
+      "kind": "hint",
+      "task": "Личность",
+      "level": 1,
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "elevenlabs/hints/H08_L1_yin_yu.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_42_09_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4.mp3",
+          "playback_file": "готовая_озвучка/Подсказки/H08_L1_yin_yu.mp3",
+          "duration_seconds": 2.037551,
+          "bytes": 33479,
+          "sha256": "016a6a9204130f47245f0366505ac4668c8ff9c772c2de6596d8f6dfef18495a",
+          "source_sha256": "ca088450825e3502a6a29401668488a62585b3f2fc1ebaba13b6b58273c97347",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.45,
+            "true_peak_dbtp": -4.78,
+            "target_lufs": -18,
+            "gain_db": 3.25,
+            "peak_limiter": false
+          }
+        },
+        {
+          "take": 2,
+          "file": "elevenlabs/alternate/H08_L1_yin_yu_take2.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_42_09_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4 (1).mp3",
+          "playback_file": "запасные_дубли/Подсказки/H08_L1_yin_yu.mp3",
+          "duration_seconds": 2.115918,
+          "bytes": 34733,
+          "sha256": "ac73250924f972cd3106c2313916df1c71b59b009c8c80867ca2633a9d117c3e",
+          "source_sha256": "1a0ee925bd1ad1ef87586e2b26324ca2a51df8da5a94a0709e2d22f398e62761",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.42,
+            "true_peak_dbtp": -5.14,
+            "target_lufs": -18,
+            "gain_db": 4.76,
+            "peak_limiter": false
+          }
+        }
+      ],
+      "generated_at": "2026-11-30T14:42:16.259Z"
+    },
+    {
+      "id": "H08_L2",
+      "role": "yin_yu",
+      "text": "Свяжите посетителя номер двадцать семь, переход номер два, человека номер семь, встречу номер три и место А по пяти выпискам.",
+      "synthesis_text": "[calm] Свяжите посетителя номер двадцать семь, переход номер два, человека номер семь, встречу номер три и место А по пяти выпискам.",
+      "kind": "hint",
+      "task": "Личность",
+      "level": 2,
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "elevenlabs/hints/H08_L2_yin_yu.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_42_16_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4.mp3",
+          "playback_file": "готовая_озвучка/Подсказки/H08_L2_yin_yu.mp3",
+          "duration_seconds": 8.594286,
+          "bytes": 138387,
+          "sha256": "9d711c5698d525a59194b700a0ade1c2e8a4ed4d4a5196fb26e1b3fe07d5d47a",
+          "source_sha256": "9f11dfadcbeff591c8196ed391f0c879652ddad739561e9fd6698aa3976fe92b",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.46,
+            "true_peak_dbtp": -1.92,
+            "target_lufs": -18,
+            "gain_db": 6.65,
+            "peak_limiter": true
+          }
+        },
+        {
+          "take": 2,
+          "file": "elevenlabs/alternate/H08_L2_yin_yu_take2.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_42_16_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4 (1).mp3",
+          "playback_file": "запасные_дубли/Подсказки/H08_L2_yin_yu.mp3",
+          "duration_seconds": 8.359184,
+          "bytes": 134625,
+          "sha256": "eb8b95135fc97e958ca91246a0a7f0554782126c800156d4504644cac13d579f",
+          "source_sha256": "c5312f36f9396aa72f452d6c038a7aead817b222a0e05d2484db9a3047343801",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.45,
+            "true_peak_dbtp": -2.61,
+            "target_lufs": -18,
+            "gain_db": 5.55,
+            "peak_limiter": false
+          }
+        }
+      ],
+      "generated_at": "2026-11-30T14:42:23.673Z"
+    },
+    {
+      "id": "H08_L3",
+      "role": "yin_yu",
+      "text": "Пять выписок подтверждают: человек номер семь — тот же посетитель архива. На месте А во время встречи номер три сидел Ци Жун.",
+      "synthesis_text": "[calm] Пять выписок подтверждают: человек номер семь — тот же посетитель архива. На месте А во время встречи номер три сидел Ци Жун.",
+      "kind": "hint",
+      "task": "Личность",
+      "level": 3,
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "elevenlabs/hints/H08_L3_yin_yu.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_42_23_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4.mp3",
+          "playback_file": "готовая_озвучка/Подсказки/H08_L3_yin_yu.mp3",
+          "duration_seconds": 8.437551,
+          "bytes": 135879,
+          "sha256": "bdeaf1423cbdef91a2b6f04dcd8c25ae446e82caa0fa96189e1bcdbc36b61b5f",
+          "source_sha256": "ca72a4571d10536e110df0474ed8dda81b62376830f8b502d5ddf4e8e5ef6855",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.44,
+            "true_peak_dbtp": -1.99,
+            "target_lufs": -18,
+            "gain_db": 5.45,
+            "peak_limiter": true
+          }
+        },
+        {
+          "take": 2,
+          "file": "elevenlabs/alternate/H08_L3_yin_yu_take2.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_42_23_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4 (1).mp3",
+          "playback_file": "запасные_дубли/Подсказки/H08_L3_yin_yu.mp3",
+          "duration_seconds": 8.75102,
+          "bytes": 140895,
+          "sha256": "dbbfa66d80a94ba2824d3b8ed217e12132be6c885b98aeeb236c87aadedd990d",
+          "source_sha256": "a98ee51a82db5dc9751db26381e4e284d9c12f1ef5261b48d13abf325a9b893c",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.44,
+            "true_peak_dbtp": -1.92,
+            "target_lufs": -18,
+            "gain_db": 5.71,
+            "peak_limiter": true
+          }
+        }
+      ],
+      "generated_at": "2026-11-30T14:42:30.311Z"
+    },
+    {
+      "id": "H09_L1",
+      "role": "yin_yu",
+      "text": "У Софии есть образец красной нити.",
+      "synthesis_text": "[calm] У Софии есть образец красной нити.",
+      "kind": "hint",
+      "task": "Оригинал",
+      "level": 1,
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "elevenlabs/hints/H09_L1_yin_yu.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_42_39_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4.mp3",
+          "playback_file": "готовая_озвучка/Подсказки/H09_L1_yin_yu.mp3",
+          "duration_seconds": 2.925714,
+          "bytes": 47690,
+          "sha256": "090399bb93a5e9a15d77c2a4e690f2d34d7e73a3a6b11f3013c6afeb35a6aa14",
+          "source_sha256": "a0ce7917feca97ef604f635c82cec62b8a576fb40ae6ebccbc156897d7cdcf24",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.44,
+            "true_peak_dbtp": -4.14,
+            "target_lufs": -18,
+            "gain_db": 6.46,
+            "peak_limiter": false
+          }
+        },
+        {
+          "take": 2,
+          "file": "elevenlabs/alternate/H09_L1_yin_yu_take2.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_42_39_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4 (1).mp3",
+          "playback_file": "запасные_дубли/Подсказки/H09_L1_yin_yu.mp3",
+          "duration_seconds": 2.925714,
+          "bytes": 47690,
+          "sha256": "83a0303c0e770eb3c36ca50025aee77b3fa79c50de6d8ef2c958f34f5437e379",
+          "source_sha256": "fd9059fc5a6a1eefd6f8241dd1c6be37bae2157e7e0fc439097e4e5a59652f16",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.44,
+            "true_peak_dbtp": -3.5,
+            "target_lufs": -18,
+            "gain_db": 6.33,
+            "peak_limiter": false
+          }
+        }
+      ],
+      "generated_at": "2026-11-30T14:42:45.070Z"
+    },
+    {
+      "id": "H09_L2",
+      "role": "yin_yu",
+      "text": "Приложите свою нить к образцам склада и сравните цвет и положение узлов. Затем сопоставьте серию и массу с архивной справкой, а пломбу — с грузовым талоном.",
+      "synthesis_text": "Приложите свою нить к образцам склада и сравните цвет и положение узлов. Затем сопоставьте серию и массу с архивной справкой, а пломбу — с грузовым талоном.",
+      "kind": "hint",
+      "task": "Оригинал",
+      "level": 2,
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "character-answers/H09_L2.mp3",
+          "source_filename": "ElevenLabs_2026-12-08T13_43_46_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4.mp3",
+          "playback_file": "готовая_озвучка/Подсказки/H09_L2_нить.mp3",
+          "duration_seconds": 10.370612,
+          "sha256": "fd522ed9072264f5c504789c0c06b3357e0040e04513fba297ee37d1015198b1",
+          "source_sha256": "8ebaf9253c2b9d8ef6aa656d737906a0450a3a8461fb4058fbb8af14ddf14277",
+          "bytes": 166808,
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          }
+        }
+      ],
+      "generated_at": "2026-11-30T14:42:51.852Z"
+    },
+    {
+      "id": "H09_L3",
+      "role": "yin_yu",
+      "text": "Отправление ноль четыре один семь. Стеллаж ноль три, ячейка семнадцать. Код — три один семь.",
+      "synthesis_text": "[calm] Отправление ноль четыре один семь. Стеллаж ноль три, ячейка семнадцать. Код — ноль три один семь.",
+      "kind": "hint",
+      "task": "Оригинал",
+      "level": 3,
+      "status": "generated",
+      "variants": [
+        {
+          "take": 1,
+          "file": "elevenlabs/hints/H09_L3_yin_yu.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_42_52_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4.mp3",
+          "playback_file": "готовая_озвучка/Подсказки/H09_L3_yin_yu.mp3",
+          "duration_seconds": 7.106372,
+          "bytes": 114981,
+          "sha256": "447602f58619e722535650ce895c36cb19e0448dfe3df972bde0b10267b4b2bd",
+          "source_sha256": "b456330cda17cdd72bb5d9ffe9f56cbaab29cb55dea71bfaac5b29f83f49aee2",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.02,
+            "true_peak_dbtp": -1.87,
+            "target_lufs": -18,
+            "gain_db": 5.87,
+            "peak_limiter": true
+          }
+        },
+        {
+          "take": 2,
+          "file": "elevenlabs/alternate/H09_L3_yin_yu_take2.mp3",
+          "source_filename": "ElevenLabs_2026-11-30T14_42_52_Ivan - Warm Russian Conversational_pvc_s50_sim75_v4 (1).mp3",
+          "playback_file": "запасные_дубли/Подсказки/H09_L3_yin_yu.mp3",
+          "duration_seconds": 7.314286,
+          "bytes": 117907,
+          "sha256": "449c6d222e8647fe8facc9ee8c18647fdc85d4fa2f4cea938e4dec63f2b929a5",
+          "source_sha256": "15d357fd7d4737a07e80bee941f0456716fc9fad98445363efcadc656f1d993e",
+          "audio": {
+            "codec_name": "mp3",
+            "sample_rate": "44100",
+            "channels": 1
+          },
+          "loudness": {
+            "integrated_lufs": -18.05,
+            "true_peak_dbtp": -1.87,
+            "target_lufs": -18,
+            "gain_db": 5.5,
+            "peak_limiter": true
+          }
+        }
+      ],
+      "generated_at": "2026-11-30T14:42:58.457Z"
+    }
+  ],
+  "notes": [
+    "Сценарий 6.1; служебные обозначения в произносимом тексте приведены к раздатке 6.2.",
+    "Прямая подсказка встречи отсылает к заполненному индексу: реальную планировку домика ещё не подтвердили.",
+    "Ши Цинсюань озвучивается в женской форме из карточки.",
+    "А14 — живая запись Макса, не синтезировать.",
+    "Все сгенерированные дубли сохранять; первичная версия — take1, второй дубль — резерв для прослушивания.",
+    "Правка пользователя: все звучащие тексты без иронии про фотографии. А01 и А26 перезаписаны с удалением этих фраз. Старые пробы не включать в итоговый комплект."
+  ],
+  "validation": {
+    "recordings": 53,
+    "variants": 103,
+    "distinct_voices": 9,
+    "all_decode_successful": true,
+    "loudness_target_lufs": -18,
+    "loudness_range_lufs": [
+      -18.5,
+      -18.01
+    ],
+    "maximum_true_peak_dbtp": -1.71,
+    "photo_jokes_in_spoken_text": false,
+    "maks_synthesized": false,
+    "subjective_listening": "Пользователь одобрила пробы ElevenLabs; полный комплект доступен для прослушивания и выбора дублей."
+  }
+}
