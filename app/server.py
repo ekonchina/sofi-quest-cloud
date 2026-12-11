@@ -429,11 +429,6 @@ class Handler(BaseHTTPRequestHandler):
                 return self._new_session()
             if not self._authorized():
                 return self._json({"error": "Нужен вход в пульт"}, 401)
-            if path == '/api/admin/import-progress':
-                if not self.app.cfg.cloud_mode:
-                    return self._json({'error': 'Не найдено'}, 404)
-                from .progress_import import import_archive
-                return self._json(import_archive(body.get('archive'), self.app.cfg.runtime))
             if path in ('/api/passkeys/register/options', '/api/passkeys/register/finish'):
                 if not self.app.passkeys:
                     return self._json({'error': 'Вход по отпечатку ещё не настроен.'}, 404)
