@@ -17,6 +17,7 @@ COPY materials/house ./materials/house
 COPY output/final ./output/final
 COPY deploy/cloud_server.py ./deploy/cloud_server.py
 COPY deploy/cloud-assets ./deploy/cloud-assets
+COPY scripts/import_progress_to_postgres.py scripts/import_progress_to_turso.py ./scripts/
 RUN chmod 0644 /quest/deploy/cloud-assets/*.json
 RUN pip install --no-cache-dir psycopg[binary]==3.2.12 \
     && useradd --uid 10001 --create-home quest

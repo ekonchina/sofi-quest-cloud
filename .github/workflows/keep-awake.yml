@@ -1,0 +1,24 @@
+name: Keep Sofia quest awake for testing
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping the game through December 14
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(date -u +%Y-%m-%d)" > "2026-12-14" ]; then
+            gh workflow disable keep-awake.yml --repo "$GITHUB_REPOSITORY"
+            exit 0
+          fi
+          curl --fail --silent --show-error --retry 2 --retry-delay 10 \
+            --max-time 120 https://sofi-quest-cloud.onrender.com/healthz
