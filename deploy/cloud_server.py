@@ -1,4 +1,4 @@
-"""Run the complete game on Render, with durable state in Turso."""
+"""Run the complete game on Render, with durable state in PostgreSQL."""
 import base64
 import json
 import os

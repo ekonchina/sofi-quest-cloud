@@ -94,7 +94,7 @@ class Application:
                 raise ValueError("Запись недоступна.")
             path = clip["path"]
         if not path.is_file():
-            raise ValueError("Файл записи отсутствует на Mac.")
+            raise ValueError("Файл записи недоступен.")
         return path
 
     def readiness(self):
