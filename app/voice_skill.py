@@ -103,7 +103,7 @@ class StationSkill:
                 self.check_error = 'Станция не ответила. Проверьте питание и Wi-Fi колонки. Скажите: «Алиса, запусти навык Небесная канцелярия». В Доме с Алисой проверьте, что сценарий «Квест Софи» вызывает этот навык на нужной колонке. В Яндекс Диалогах проверьте адрес обработчика навыка. Затем повторите проверку.'
             configured = bool(self.app.cfg.skill_id and self.app.cfg.yandex_token)
             return {'connected': now < self.ready_until, 'checking': bool(self.check_deadline),
-                    'can_call_opening': configured and not self.check_deadline and not self.check_error,
+                    'can_call_opening': configured and not self.check_deadline,
                     'message': self.check_error, 'last_request': self.last_request,
                     'station_seen_at': self.station_seen_at}
 
@@ -295,8 +295,12 @@ class StationSkill:
         with self.lock:
             self._expire_activation()
             # Only a request accepted by Dialog for this skill can acknowledge a check.
-            client = str(payload.get('meta', {}).get('client_id', '')).lower()
-            station = any(tag in client for tag in ('station', 'yandexmini', 'quasar'))
+            meta = payload.get('meta', {})
+            client = str(meta.get('client_id', '')).lower()
+            interfaces = meta.get('interfaces')
+            station = (any(tag in client for tag in ('station', 'yandexmini', 'quasar'))
+                       or (isinstance(interfaces, dict) and 'screen' not in interfaces
+                           and bool(payload.get('session', {}).get('application', {}).get('application_id'))))
             if station:
                 self.station_seen_at = time.time()
                 if self.check_deadline > time.monotonic() and (not cmd or get_next):
