@@ -157,7 +157,7 @@ class StationSkill:
             paragraphs = SPEECH[key]['text'].split('\n\n')
             units = []
             for paragraph in paragraphs:
-                if len(paragraphs) > 1 and len(paragraph) <= 1000:
+                if (key in ('alice_help', 'alice_world') or len(paragraphs) > 1) and len(paragraph) <= 1000:
                     units.append(paragraph)
                 else:
                     units.extend(re.split(r'(?<=[.!?])\s+', paragraph))

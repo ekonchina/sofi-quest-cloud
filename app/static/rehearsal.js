@@ -6,6 +6,7 @@
   let canCallOpening = false;
   const openingCallAvailable = () => canCallOpening && data?.progress.step==='arrival' && !data.progress.done.includes('kits');
   let pendingStationStep = null;
+  let pendingOpeningConfirmation = null;
   const gamePath = station ? 'station' : 'rehearsal';
   const sceneOutput = station ? new SkillPlayback({autoLaunch:true}) : null;
   const previewOutput = station ? new SkillPlayback({autoLaunch:true}) : null;
@@ -64,9 +65,9 @@
   });
   function stopAudio() { pendingStationStep=null;audio.pause(); scenePlayer.stop('');chatPlayer.stop('');window.speechSynthesis?.cancel(); }
   function canConfirmOpening() {
-    if(!station||step().id!=='arrival')return false;
-    const confirmation=document.querySelector('[data-opening-event="dressed"]');
-    return confirmation && !confirmation.disabled;
+    if(!station||step().id!=='arrival'||!data.progress.done.includes('kits')||data.progress.done.includes('dressed'))return false;
+    const {status,beat}=scenePlayer.state;
+    return status==='waiting' ? beat==='wait:dressed' : ['idle','complete'].includes(status);
   }
   function syncNext() {
     if(!data)return;
@@ -101,6 +102,9 @@
     if(station)el('scene-run').textContent=step().id==='arrival'&&!data.progress.done.includes('kits')?'Начать игру':step().id==='find3'?'Начать сцену':'Запустить сцену';
     el('scene-stop').hidden=!running;
     if(station){
+      const next=el('station-continue');
+      next.hidden=!canConfirmOpening();
+      next.disabled=actionBusy||pendingOpeningConfirmation!==null;
       const readButton=el('station-read');
       readButton.hidden=state.status!=='waiting'||!state.beat?.startsWith('read:');
       if(!readButton.hidden)readButton.dataset.event=state.beat;
@@ -464,7 +468,7 @@
     document.querySelector('.rehearsal-layout').inert=true;
     el('station-read').addEventListener('click',()=>scenePlayer.complete(el('station-read').dataset.event));
     el('station-connection').hidden=false;
-    el('station-actions').append(el('scene-run'),el('scene-stop'));
+    el('station-actions').append(el('station-continue'),el('scene-run'),el('scene-stop'));
     el('playback-mode-label').textContent='ВЕЧЕР С УЧАСТНИЦАМИ';
     el('playback-mode-title').textContent='Игра через навык Алисы';
     el('scene-help').textContent='После проверки связи нажмите «Начать игру». Станция откроет навык, и Алиса начнёт вступление. Вопросы задавайте вслух.';
@@ -489,25 +493,42 @@
       checkButton.textContent=r.checking?'Ждём ответа Станции…':'Проверить связь с Алисой';
       el('station-status').textContent=r.connected?'Навык «Небесная канцелярия» на связи. Вопросы можно задавать Станции вслух.':
         r.checking?'Вызываем навык на Станции. Дождитесь ответа Алисы.':
-        r.message||(openingCallAvailable()?'Когда будете готовы, нажмите «Начать игру». Алиса прервёт музыку и начнёт вступление на Станции.':'Включите Станцию, подключите её к Wi-Fi и нажмите «Проверить связь с Алисой».');
+        r.message||(data&&canConfirmOpening()?'Когда все готовы, нажмите «Все ознакомились — перейти к делу». Пульт проверит связь с Алисой.':openingCallAvailable()?'Когда будете готовы, нажмите «Начать игру». Алиса прервёт музыку и начнёт вступление на Станции.':'Включите Станцию, подключите её к Wi-Fi и нажмите «Проверить связь с Алисой».');
       if(data)syncSceneState(scenePlayer.state);
     }
-    let startingCheck=false;
-    checkButton.addEventListener('click',async()=>{
+    async function applyConnection(r){
+      const generation=pendingOpeningConfirmation;
+      if(!r.checking)pendingOpeningConfirmation=null;
+      showConnection(r);
+      if(r.connected&&generation!==null&&active&&generation===scenePlayer.generation&&canConfirmOpening()){
+        await completeEvent('dressed');
+      }
+    }
+    let startingCheck=false, checkVersion=0;
+    async function checkConnection(){
       if(startingCheck)return;
       startingCheck=true;
+      checkVersion++;
       showConnection({checking:true});
-      try{showConnection(await api('skill/check',{}));}
-      catch(error){showConnection({checking:false,message:'Не удалось проверить связь. Проверьте интернет на телефоне и повторите попытку. '+error.message});}
+      try{await applyConnection(await api('skill/check',{}));}
+      catch(error){await applyConnection({checking:false,message:'Не удалось проверить связь. Проверьте интернет на телефоне и повторите попытку. '+error.message});}
       finally{startingCheck=false;}
+    }
+    checkButton.addEventListener('click',checkConnection);
+    el('station-continue').addEventListener('click',async()=>{
+      if(!active||!canConfirmOpening()||actionBusy||pendingOpeningConfirmation!==null)return;
+      pendingOpeningConfirmation=scenePlayer.generation;
+      syncSceneState(scenePlayer.state);
+      await checkConnection();
     });
     async function checkOutput(){
       if(checking||startingCheck)return;
       checking=true;
+      const version=checkVersion;
       try{
         const r=await api('skill/readiness');
-        if(startingCheck)return;
-        showConnection(r);
+        if(version!==checkVersion)return;
+        await applyConnection(r);
         if(active && data && !actionBusy && r.last_request>lastVoiceRequest){
           const before=data;
           const updated=await requestAPI('state');
@@ -524,7 +545,7 @@
         }
         startPendingStationScene();
         if(active&&data)syncSceneState(scenePlayer.state);
-      }catch(error){if(!startingCheck)showConnection({checking:false,message:'Не удалось связаться с пультом. Проверьте интернет на телефоне и повторите проверку.'});}
+      }catch(error){if(version===checkVersion)await applyConnection({checking:false,message:'Не удалось связаться с пультом. Проверьте интернет на телефоне и повторите проверку.'});}
       finally{checking=false;}
     }
     window.addEventListener('pagehide',()=>{sceneOutput.release();previewOutput.release();});
