@@ -101,7 +101,9 @@ class StationSkill:
             if self.check_deadline and now >= self.check_deadline:
                 self.check_deadline = 0
                 self.check_error = 'Станция не ответила. Проверьте питание и Wi-Fi колонки. Скажите: «Алиса, запусти навык Небесная канцелярия». В Доме с Алисой проверьте, что сценарий «Квест Софи» вызывает этот навык на нужной колонке. В Яндекс Диалогах проверьте адрес обработчика навыка. Затем повторите проверку.'
+            configured = bool(self.app.cfg.skill_id and self.app.cfg.yandex_token)
             return {'connected': now < self.ready_until, 'checking': bool(self.check_deadline),
+                    'can_call_opening': configured and not self.check_deadline and not self.check_error,
                     'message': self.check_error, 'last_request': self.last_request,
                     'station_seen_at': self.station_seen_at}
 
@@ -131,6 +133,19 @@ class StationSkill:
     def require_connection(self):
         if self.app.cfg.cloud_mode and not self.readiness()['connected']:
             raise ValueError('Сначала проверьте связь с Алисой на пульте.')
+
+    def queue_from_panel(self, body):
+        keys = body['keys']
+        launch = body.get('auto_launch') is True
+        if self.app.cfg.cloud_mode and not self.readiness()['connected']:
+            # A single call can both reach the Station and deliver the first words.
+            # No progress is recorded by queueing them. Only the Station can claim them.
+            if not (launch and keys == ['alice_intro', 'herald_opening'] and self.readiness()['can_call_opening']):
+                self.require_connection()
+            progress = self.app.station_game.state()['progress']
+            if progress['step'] != 'arrival' or 'kits' in progress['done']:
+                self.require_connection()
+        return self.queue(body['id'], keys, launch)
 
     def pieces(self, key):
         if key.startswith('pause:') and key[6:] in ('8000', '3000'):
@@ -294,6 +309,9 @@ class StationSkill:
             if getattr(self.app.cfg, 'cloud_mode', False) and self.parts and not station and (not cmd or get_next):
                 return answer('Для этой сцены откройте навык на Станции.')
             if self.parts and (not cmd or get_next):
+                if station:
+                    self.ready_until = time.monotonic() + 300
+                    self.check_error = ''
                 self.activation_deadline = None
                 self._cancel_timer()
                 page = self.parts.popleft()

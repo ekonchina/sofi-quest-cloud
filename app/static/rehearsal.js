@@ -3,6 +3,8 @@
   let data, panel = 'collection', openedStep = null, playingClip = null, speechPreview = null, asking = false, actionBusy = false, active = false;
   const el = id => document.getElementById(id);
   const station = window.location?.pathname === '/station';
+  let canCallOpening = false;
+  const openingCallAvailable = () => canCallOpening && data?.progress.step==='arrival' && !data.progress.done.includes('kits');
   let pendingStationStep = null;
   const gamePath = station ? 'station' : 'rehearsal';
   const sceneOutput = station ? new SkillPlayback({autoLaunch:true}) : null;
@@ -95,7 +97,7 @@
     const complaintLocked=step().id==='fraud'&&!complaintReady();
     if(missing&&!running)el('scene-status').textContent='Для новых реплик ещё нет записи. Готовые реплики можно слушать по отдельности.';
     if(complaintLocked&&!running)el('scene-status').textContent='Сначала получите жалобу из посылки со свадебным даром Софи. Подтвердите её получение на предыдущем шаге.';
-    el('scene-run').disabled=running||missing||complaintLocked||(station&&!questStation.connected);
+    el('scene-run').disabled=running||missing||complaintLocked||(station&&!questStation.connected&&!openingCallAvailable());
     if(station)el('scene-run').textContent=step().id==='arrival'&&!data.progress.done.includes('kits')?'Начать игру':step().id==='find3'?'Начать сцену':'Запустить сцену';
     el('scene-stop').hidden=!running;
     if(station){
@@ -362,7 +364,7 @@
     startScene(true);
   }
   function startScene(onEntry=false) {
-    if(station&&!questStation.connected){toast('Пока нет связи с обработчиком навыка.');return;}
+    if(station&&!questStation.connected&&!openingCallAvailable()){toast('Сначала проверьте связь с Алисой.');return;}
     if(step().id==='fraud'&&!complaintReady()){syncSceneState(scenePlayer.state);return;}
     let beats=sceneBeats();
     if(onEntry){
@@ -479,6 +481,7 @@
     const checkButton=el('station-check');
     function showConnection(r){
       questStation.connected=r.connected===true;
+      canCallOpening=r.can_call_opening===true;
       const gameLayout=document.querySelector('.rehearsal-layout');
       if(gameLayout)gameLayout.inert=!questStation.connected;
       checkButton.hidden=r.checking===undefined||questStation.connected;
@@ -486,7 +489,7 @@
       checkButton.textContent=r.checking?'Ждём ответа Станции…':'Проверить связь с Алисой';
       el('station-status').textContent=r.connected?'Навык «Небесная канцелярия» на связи. Вопросы можно задавать Станции вслух.':
         r.checking?'Вызываем навык на Станции. Дождитесь ответа Алисы.':
-        r.message||'Включите Станцию, подключите её к Wi-Fi и нажмите «Проверить связь с Алисой».';
+        r.message||(openingCallAvailable()?'Когда будете готовы, нажмите «Начать игру». Алиса прервёт музыку и начнёт вступление на Станции.':'Включите Станцию, подключите её к Wi-Fi и нажмите «Проверить связь с Алисой».');
       if(data)syncSceneState(scenePlayer.state);
     }
     let startingCheck=false;

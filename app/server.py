@@ -449,8 +449,7 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/skill/check":
                 return self._json(self.app.station_skill.check_connection())
             if path == "/api/skill/queue":
-                self.app.station_skill.require_connection()
-                return self._json(self.app.station_skill.queue(body["id"], body["keys"], body.get("auto_launch") is True))
+                return self._json(self.app.station_skill.queue_from_panel(body))
             if path == "/api/skill/stop":
                 return self._json(self.app.station_skill.stop(body["id"]))
             if path == "/api/bluetooth/select":
