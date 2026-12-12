@@ -74,7 +74,8 @@
     const s=step(),position=data.catalog.steps.indexOf(s);
     const unfinished=s.actions.some(a=>!data.progress.done.includes(a.id));
     const running=['playing','waiting','pausing'].includes(scenePlayer.state.status);
-    el('test-next').disabled=(station&&!questStation.connected)||actionBusy||((unfinished||running)&&!canConfirmOpening())||(s.id==='fraud'&&!complaintReady())||position===data.catalog.steps.length-1;
+    el('test-next').hidden=station&&s.id==='arrival'&&!data.progress.done.includes('dressed');
+    el('test-next').disabled=(station&&!questStation.connected)||actionBusy||unfinished||running||(s.id==='fraud'&&!complaintReady())||position===data.catalog.steps.length-1;
     el('test-next-when').textContent='Дальше, когда: '+s.next_when;
     if(['find3','find4'].includes(s.id)) el('test-next').textContent='Продолжить →';
     else if(el('test-next').textContent==='Продолжить →') el('test-next').textContent='Дальше →';
@@ -103,8 +104,15 @@
     el('scene-stop').hidden=!running;
     if(station){
       const next=el('station-continue');
+      const wasHidden=next.hidden;
       next.hidden=!canConfirmOpening();
       next.disabled=actionBusy||pendingOpeningConfirmation!==null;
+      if(!next.hidden){
+        el('scene-status').textContent='Когда все готовы, нажмите «Дальше».';
+        if(wasHidden)requestAnimationFrame(()=>{
+          if(active&&!next.hidden)next.scrollIntoView({block:'nearest'});
+        });
+      }
       const readButton=el('station-read');
       readButton.hidden=state.status!=='waiting'||!state.beat?.startsWith('read:');
       if(!readButton.hidden)readButton.dataset.event=state.beat;
@@ -149,6 +157,7 @@
     el('test-roles').innerHTML = s.roles.map(r=>`<span>${esc(r)}</span>`).join('');
     el('test-roles').hidden=s.id==='arrival';
     el('scene-timeline').innerHTML=data.scenes[s.id].map(b=>{
+      if(station&&s.id==='arrival'&&b.kind==='wait'&&b.event==='dressed')return '';
       if(s.id==='find7'&&!p.done.includes('read_moon_documents')&&['informant_keeper_intro','warehouse_keeper'].includes(b.id))return '';
       if(s.id==='find8'&&!p.done.includes('find8')&&['participants:request_file','wait:request_meeting'].includes(b.id))return '';
       if(s.id==='find8'&&!p.done.includes('request_meeting')&&(b.event==='open_meeting_file'||b.id==='informant_meeting_reply'))return '';
@@ -428,7 +437,6 @@
   el('test-events').addEventListener('click',e=>{const b=e.target.closest('[data-event]');if(b&&!b.disabled)completeEvent(b.dataset.event);});
   el('test-previous').addEventListener('click',()=>{const a=data.catalog.steps,i=a.findIndex(s=>s.id===data.progress.step);if(i>0)navigate(a[i-1].id);});
   el('test-next').addEventListener('click',()=>{
-    if(canConfirmOpening())return completeEvent('dressed');
     const a=data.catalog.steps,i=a.findIndex(s=>s.id===data.progress.step);
     if(i<a.length-1)navigate(a[i+1].id);
   });
@@ -493,7 +501,7 @@
       checkButton.textContent=r.checking?'Ждём ответа Станции…':'Проверить связь с Алисой';
       el('station-status').textContent=r.connected?'Навык «Небесная канцелярия» на связи. Вопросы можно задавать Станции вслух.':
         r.checking?'Вызываем навык на Станции. Дождитесь ответа Алисы.':
-        r.message||(data&&canConfirmOpening()?'Когда все готовы, нажмите «Все ознакомились — перейти к делу». Пульт проверит связь с Алисой.':openingCallAvailable()?'Когда будете готовы, нажмите «Начать игру». Алиса прервёт музыку и начнёт вступление на Станции.':'Включите Станцию, подключите её к Wi-Fi и нажмите «Проверить связь с Алисой».');
+        r.message||(data&&canConfirmOpening()?'Когда все готовы, нажмите «Дальше». Пульт проверит связь с Алисой.':openingCallAvailable()?'Когда будете готовы, нажмите «Начать игру». Алиса прервёт музыку и начнёт вступление на Станции.':'Включите Станцию, подключите её к Wi-Fi и нажмите «Проверить связь с Алисой».');
       if(data)syncSceneState(scenePlayer.state);
     }
     async function applyConnection(r){
