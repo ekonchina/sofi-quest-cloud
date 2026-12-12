@@ -26,6 +26,8 @@
     return ids.filter(id=>known.has(id));
   }
   const requestAllowed = id => availableRequestIds().includes(id);
+  const isParcelHint = turn => turn.id?.startsWith('alice_parcel_') ||
+    ['alice_pei_dossier','informant_workshop_full','informant_trade_hide'].includes(turn.id);
   const complaintReady = () => data.progress.opened.includes('complaint');
   const eventAllowed = id => !data.event_blockers?.[id] && (id!=='complaint_studied'||complaintReady()) && (id!=='read_moon_documents'||data.progress.done.includes('open_moon_envelope'));
   const studyReady = () => (data.progress.step==='find1'&&data.progress.done.includes('find1'))||(data.progress.step==='fraud'&&complaintReady());
@@ -160,7 +162,7 @@
       if(station&&s.id==='arrival'&&b.kind==='wait'&&b.event==='dressed')return '';
       if(s.id==='find7'&&!p.done.includes('read_moon_documents')&&['informant_keeper_intro','warehouse_keeper'].includes(b.id))return '';
       if(s.id==='find8'&&!p.done.includes('find8')&&['participants:request_file','wait:request_meeting'].includes(b.id))return '';
-      if(s.id==='find8'&&!p.done.includes('request_meeting')&&(b.event==='open_meeting_file'||b.id==='informant_meeting_reply'))return '';
+      if(s.id==='find8'&&!p.done.includes('request_meeting')&&(b.event==='open_meeting_file'||b.id==='informant_meeting_reply'||b.id==='alice_parcel_meeting'))return '';
       const openingEvent=s.id==='arrival'&&b.kind==='wait'&&['kits','dressed'].includes(b.event);
       const archiveRequest=s.id==='theft'&&b.kind==='wait'&&b.event==='archive_request';
       const spokenRequest=station&&b.id==='katya:archive_request';
@@ -219,7 +221,7 @@
     } else if(s.id==='interviews') {
       const known=knownContactIds();
       const people=[['A09','Хуа Чэн','hua'],['A10','Пэй Мин','pei'],['A11','Хэ Сюань','he'],['A12','Ци Жун','qi']].filter(([, ,id])=>known.includes(id));
-      el('test-interviews').innerHTML='<h3>Кого расспросим?</h3><div class="interview-buttons">'+people.map(([clip,name])=>`<button data-interview="${clip}">${p.listened.includes(clip)?'✓ Уже слушали · повторить: ':''}${name}</button>`).join('')+'</div><p class="field-help">Показания с отметкой уже слушали раньше — повторять их необязательно. Позже появятся другие собеседники, когда найдутся связанные с ними улики.</p><div class="interview-buttons">'+[['hua','Хуа Чэна','3.5'],['pei','Пэй Мина','2.2'],['he','Хэ Сюаня','3.6'],['qi','Ци Жуна','6.6']].filter(([id])=>known.includes(id)&&!p.opened.includes(id)).map(([id,name,number])=>`<button data-early-dossier="${id}">${id==='hua'?'Где досье Хуа Чэна?':`Открыть досье ${name} · конверт ${number}`}</button>`).join('')+'</div>';
+      el('test-interviews').innerHTML='<h3>Кого расспросим?</h3><div class="interview-buttons">'+people.map(([clip,name])=>`<button data-interview="${clip}">${p.listened.includes(clip)?'✓ Уже слушали · повторить: ':''}${name}</button>`).join('')+'</div><p class="field-help">Показания с отметкой уже слушали раньше — повторять их необязательно. Позже появятся другие собеседники, когда найдутся связанные с ними улики.</p><div class="interview-buttons">'+[['hua','Хуа Чэна'],['pei','Пэй Мина'],['he','Хэ Сюаня'],['qi','Ци Жуна']].filter(([id])=>known.includes(id)&&!p.opened.includes(id)).map(([id,name])=>`<button data-early-dossier="${id}">Где досье ${name}?</button>`).join('')+'</div>';
     }
     // Разговор появляется рядом с уликой, которая дала основание его начать.
     const contextualPeople = [
@@ -234,6 +236,7 @@
         const heard=p.listened.includes(person.clip);
         const check='check_'+person.id;
         return `<h3>Уточнить у ${esc(person.name)}</h3><p class="field-help">${esc(person.clue)}</p><button data-interview="${person.clip}">${heard?'✓ Повторить ответ':'Выслушать ответ'} ${esc(person.name)}</button>`+
+          (['he','qi'].includes(person.id)&&!p.opened.includes(person.id)?` <button data-early-dossier="${person.id}">Где досье ${esc(person.name)}?</button>`:'')+
           (heard&&requestAllowed(check)?` <button data-interview-check="${check}">${person.id==='he'?'Попросить информатора проверить':'Проверить слова'} ${esc(person.name)}</button>`:'');
       }).join('');
     }
@@ -273,7 +276,15 @@
     if(actionBusy) return false;
     actionBusy = true;
     syncStudyQuestions();
-    try { data = await requestAPI('action', {action,...fields}); if(active) render(); if(data.response_sequence&&active&&(el('test-speak').checked||fields.request==='check_he'||(station&&data.response_sequence.some(turn=>turn.id.startsWith('alice_parcel_')))))playChatSequence(data.response_sequence); return true; }
+    try {
+      data = await requestAPI('action', {action,...fields});
+      if(active) render();
+      if(data.response_sequence&&active&&(el('test-speak').checked||fields.request==='check_he'||
+          (station&&data.response_sequence.some(isParcelHint)))){
+        playChatSequence(data.response_sequence);
+      }
+      return true;
+    }
     catch(e) { toast(e.message); return false; }
     finally { actionBusy=false;if(active&&data){syncSceneState(scenePlayer.state);syncStudyQuestions();} }
   }
@@ -343,9 +354,10 @@
         data=await requestAPI('state');if(active)render();
       }
       if(!active)return;
-      const nativeHint = station && result.sequence?.some(turn=>turn.id?.startsWith('alice_parcel_'));
+      const nativeHint = station && (result.sequence?.some(isParcelHint) || result.speech==='alice_pei_dossier');
       if(data.progress.step===questionStep && !result.waiting && (nativeHint || el('test-speak').checked || (prepared && result.sequence?.some(turn=>turn.kind==='speech'&&turn.recording_ready)))) {
-        if(nativeHint) await playChatSequence(result.sequence);
+        if(nativeHint && result.sequence) await playChatSequence(result.sequence);
+        else if(nativeHint) await previewSpeech(result.speech);
         else if(prepared) {
           if(station&&result.document_recording)await previewOutput.play('/skill/'+result.document_recording);
           else if(result.sequence?.some(turn=>turn.clip==='A10'))await playChatSequence(result.sequence.filter(turn=>turn.kind==='cue'||turn.clip==='A10'));
@@ -411,7 +423,9 @@
   async function completeEvent(event) {
     if(actionBusy)return;
     const stepId=step().id, generation=scenePlayer.generation;
-    const startsRecording=(stepId==='arrival'&&event==='kits')||(stepId==='theft'&&event==='archive_request');
+    const startsRecording=(stepId==='arrival'&&event==='kits')||(stepId==='theft'&&event==='archive_request')
+      ||(!data.progress.done.includes(event)&&((stepId==='find8'&&event==='request_meeting')
+          ||(station&&((stepId==='warehouse'&&event==='message10')||(stepId==='index'&&event==='index')))));
     const resume=startsRecording&&['idle','complete','error'].includes(scenePlayer.state.status);
     if(!await action('event',{event}))return;
     if(!active||step().id!==stepId||scenePlayer.generation!==generation)return;
@@ -448,12 +462,12 @@
     const sound=e.target.closest('[data-chat-audio]');if(sound)play(sound.dataset.chatAudio);
     const speech=e.target.closest('[data-chat-speech]');if(speech)previewSpeech(speech.dataset.chatSpeech);
     const optional=e.target.closest('[data-chat-action]');if(optional)completeEvent(optional.dataset.chatAction);
-    const request=e.target.closest('[data-chat-request]');if(request)action('request',{request:request.dataset.chatRequest}).then(ok=>{if(ok)toast(['shipment','observation','warehouse','check_pei','expertise'].includes(request.dataset.chatRequest)?data.progress.chat.at(-1).text:request.dataset.chatRequest==='archive_sample'?'Запрос отправлен. Найдите конверт по ответу канцелярии.':'Документы добавлены в раздатку.');});
+    const request=e.target.closest('[data-chat-request]');if(request)action('request',{request:request.dataset.chatRequest}).then(ok=>{if(ok)toast(['shipment','observation','warehouse','check_pei','check_hua','check_qi','expertise'].includes(request.dataset.chatRequest)?data.progress.chat.at(-1).text:request.dataset.chatRequest==='archive_sample'?'Запрос отправлен. Найдите конверт по ответу канцелярии.':'Документы добавлены в раздатку.');});
   });
   el('document-image').addEventListener('error',()=>el('document-error').hidden=false);
   el('document-close').addEventListener('click',()=>el('document-dialog').close());
   el('document-dialog').addEventListener('click',e=>{if(e.target===el('document-dialog'))el('document-dialog').close();});
-  el('test-request-list').addEventListener('click',async e=>{const b=e.target.closest('[data-request]');if(b && await action('request',{request:b.dataset.request})){showPanel('collection');toast(['shipment','observation','warehouse','check_pei','expertise'].includes(b.dataset.request)?data.progress.chat.at(-1).text:b.dataset.request==='archive_sample'?'Запрос отправлен. Найдите конверт по ответу канцелярии.':b.dataset.request==='workshop'&&data.progress.done.includes('request:workshop_register')&&!data.progress.opened.includes('workshop')?'Запрос отправлен. Найдите конверт по подсказке информатора.':'Документы добавлены в раздатку.');}});
+  el('test-request-list').addEventListener('click',async e=>{const b=e.target.closest('[data-request]');if(b && await action('request',{request:b.dataset.request})){showPanel('collection');toast(['shipment','observation','warehouse','check_pei','check_hua','check_qi','expertise'].includes(b.dataset.request)?data.progress.chat.at(-1).text:b.dataset.request==='archive_sample'?'Запрос отправлен. Найдите конверт по ответу канцелярии.':b.dataset.request==='workshop'&&data.progress.done.includes('request:workshop_register')&&!data.progress.opened.includes('workshop')?'Запрос отправлен. Найдите конверт по подсказке информатора.':'Документы добавлены в раздатку.');}});
   el('test-interviews').addEventListener('click',async e=>{if(e.target.closest('[data-workshop-register]')){await action('request',{request:'workshop'});return;}const check=e.target.closest('[data-interview-check]');if(check){await action('request',{request:check.dataset.interviewCheck});return;}const b=e.target.closest('[data-interview]');if(b)play(b.dataset.interview);const d=e.target.closest('[data-early-dossier]');if(d){if(d.dataset.earlyDossier==='hua')await ask('Где досье Хуа Чэна?');else if(d.dataset.earlyDossier==='pei')await ask('Где досье Пэй Мина?');else await action('dossier',{document:d.dataset.earlyDossier});}});
   el('test-chat-form').addEventListener('submit',e=>{e.preventDefault();return submitQuestion();});
   el('test-study-question-list').addEventListener('click',e=>{

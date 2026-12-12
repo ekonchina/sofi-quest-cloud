@@ -38,13 +38,20 @@ class Application:
             for name, env in [('sounds.json', 'QUEST_SOUNDS_JSON'),
                               ('scene-sounds.json', 'QUEST_SCENE_SOUNDS_JSON')]:
                 raw = os.environ.get(env, '')
+                source = cfg.root / 'deploy/cloud-assets' / name
                 if not raw:
-                    source = cfg.root / 'deploy/cloud-assets' / name
                     raw = source.read_text() if source.is_file() else ''
                 if raw:
                     value = json.loads(raw)
                     if not isinstance(value, dict):
                         raise ValueError(env + ' должен содержать объект JSON.')
+                    if name == 'scene-sounds.json' and os.environ.get(env) and source.is_file() and cfg.skill_id:
+                        # Keep configured overrides and include new recordings for this same skill.
+                        prefix = f'dialogs-upload/{cfg.skill_id}/'
+                        bundled = json.loads(source.read_text())
+                        for key, resource in bundled.items():
+                            if resource.startswith(prefix):
+                                value.setdefault(key, resource)
                     (cfg.runtime / name).write_text(json.dumps(value, ensure_ascii=False))
         self.content = Content(cfg.root, cfg.runtime)
         self.store = Store(cfg.runtime / "game.sqlite3")

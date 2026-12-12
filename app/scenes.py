@@ -1,7 +1,9 @@
 """Полный порядок уже согласованных реплик, записей и действий теста."""
+import json
 from .late_investigation import OBSERVATION_REPLY, KEEPER_INTRO, KEEPER_STATEMENT, ROUTE_OFFER, REVEAL, MEETING_REPLY, QUESTIONS
 from .content import ALICE_INTRO, ALICE_HELP
 from .packages import package_label, game_package_label
+from . import parcel_hints
 from .informant_note import FIRST_CONTACT, BUTTERFLY_CONTACT
 from .pei_dossier import PEI_SPOKEN
 from .discovery import STUDY_CUE
@@ -140,7 +142,12 @@ SPEECH_TITLES = {'alice_intro':'Личное обращение', 'herald_openin
                 'chancellery_reply':'Ответ канцелярии и поиск посылки 2.1'}
 
 
-def build_scenes(catalog, progress, content):
+def final_letter(root):
+    document = json.loads((root / 'app/assets/handouts/text.json').read_text())['message10']
+    return document.split('\n', 1)[1].strip()
+
+
+def build_scenes(catalog, progress, content, station=False):
     def speech(key):
         return {'id': key, 'kind': 'speech', **SPEECH[key], 'title':SPEECH_TITLES.get(key,SPEECH[key]['speaker']),
                 'url': '/api/rehearsal/speech/' + key if SPEECH[key].get('recording_ready',True) else None}
@@ -229,12 +236,27 @@ def build_scenes(catalog, progress, content):
             beats.append({'id':'participants:compare_passes','kind':'cue','speaker':'Участницы · дополнительная проверка','text':comparison})
         if key == 'find2':
             beats.append(speech('informant_butterfly'))
+        if key == progress.get('step') and key in ('index', 'warehouse'):
+            document = 'index' if key == 'index' else 'message10'
+            if document not in progress['opened'] and parcel_hints.available(document, progress):
+                beats.append(parcel_hints.clue_turn(document, station))
         for e in step['actions']:
             beats.append(wait(e))
+            if station and key == progress.get('step') == 'warehouse' and e['id'] == 'message10':
+                beats.append({'id': 'alice_final_letter', 'speaker': 'Алиса', 'title': 'Письмо Се Ляня',
+                              'kind': 'speech', 'url': '/skill/alice_final_letter', 'recording_ready': True,
+                              'text': final_letter(content.root) if 'message10' in progress['opened'] else ''})
             if key == 'index' and e['id'] == 'index':
                 beats.append(speech('informant_archive_location'))
             if key == 'find8' and e['id'] == 'request_meeting':
                 beats.append(speech('informant_meeting_reply'))
+                if key == progress.get('step') and 'meeting' not in progress['opened']:
+                    # The player takes a snapshot before the group confirms the sealed request.
+                    # Keep its place in that sequence; the skill checks eligibility at playback.
+                    clue = parcel_hints.clue_turn('meeting', station)
+                    if not parcel_hints.available('meeting', progress):
+                        clue['text'] = ''
+                    beats.append(clue)
             if key == 'find8' and e['id'] == 'find8':
                 beats.append({'id':'participants:request_file','kind':'cue','speaker':'Участницы · работа с уликами',
                               'text':'Где прекращается наблюдение агента? Сверьте номер его последней встречи с индексом. Чтобы узнать, что произошло внутри, укажите встречу в бланке и заверьте запрос оттиском «Запрос».'})

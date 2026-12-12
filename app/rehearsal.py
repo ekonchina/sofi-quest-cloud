@@ -300,10 +300,10 @@ class Rehearsal:
         pei_hint_allowed=('find_pei' in progress['optional_hints'] and 'incident' in progress['opened']
                           and self.steps[progress['step']]['chapter']>1)
         optional_ids=set()
-        for document in ('check_pei', 'expertise'):
+        for event, document in parcel_hints.FIND_EVENTS.items():
             if ('request:' + document in progress['done'] and document not in progress['opened']
                     and parcel_hints.available(document, progress)):
-                optional_ids.add('find_' + document)
+                optional_ids.add(event)
         if pei_hint_allowed and 'pei' not in progress['opened']:optional_ids.add('find_pei')
         if self.steps[progress['step']]['chapter']>1:
             if {'archive_pass','false_pass'}<=set(progress['opened']) and 'seals' not in progress['done']:
@@ -387,7 +387,7 @@ class Rehearsal:
                 'study_questions':questions, 'event_blockers':event_blockers(progress),
                 'available_requests':available_requests(self.catalog['requests'],progress),
                 'chat_speech':chat_speech,
-                'scenes': build_scenes(self.catalog, progress, self.content),
+                'scenes': build_scenes(self.catalog, progress, self.content, station=self.station_mode),
                 'inventory': inventory(progress),
                 'codex': self.cfg.codex_enabled and Path(self.cfg.codex_path).is_file(),
                 'clips': self.content.public()['clips']}
@@ -460,22 +460,28 @@ class Rehearsal:
 
     def _parcel_clue(self, document, progress):
         if not parcel_hints.available(document, progress):
-            reason = 'Сначала получите журнал архива.' if document == 'check_pei' else 'Сначала найдите бабочку и рекламу.'
-            raise ValueError(reason)
+            if document in parcel_hints.DOSSIERS:
+                raise ValueError('Сначала получите документ, в котором появляется этот человек.')
+            if document == 'check_qi':
+                raise ValueError('Сначала выслушайте показания Ци Жуна.')
+            if document == 'check_pei':
+                raise ValueError('Сначала получите журнал архива.')
+            raise ValueError('Сначала найдите бабочку и рекламу.')
         marker = 'request:' + document
         if document != 'hua' and marker not in progress['done']:
             progress['done'].append(marker)
         return parcel_hints.clue_turn(document, self.station_mode)
 
     def _request_he_check(self, progress):
-        if not request_available(self.requests['check_he'], progress):
+        if progress['step'] == 'arrival' or not request_available(self.requests['check_he'], progress):
             raise ValueError('Сначала выслушайте Хэ Сюаня.')
         if 'he_receipt' in progress['opened']:return []
         if 'request:he_check' not in progress['done']:
             progress['done'].append('request:he_check')
             progress['receipts'].append({'step':progress['step'],'request':'he_check','documents':[],
                                          'new_documents':[],'place':'Запрос отправлен · конверт на холодильнике'})
-        return [self._speech_turn('informant_he_check')]
+        return [self._speech_turn('informant_he_check'),
+                parcel_hints.clue_turn('check_he', self.station_mode)]
 
     def _receive_he_check(self, progress):
         if 'request:he_check' not in progress['done'] or self.steps[progress['step']]['chapter']==1:
@@ -570,13 +576,13 @@ class Rehearsal:
                 self._receive_workshop_register(progress)
             elif action == 'event' and body.get('event')=='find_trade_documents':
                 self._receive_trade_documents(progress)
-            elif action == 'event' and body.get('event') in ('find_check_pei', 'find_expertise'):
+            elif action == 'event' and body.get('event') in parcel_hints.FIND_EVENTS:
                 event = body['event']
-                document = event.removeprefix('find_')
+                document = parcel_hints.FIND_EVENTS[event]
                 if 'request:' + document not in progress['done'] or not parcel_hints.available(document, progress):
                     raise ValueError('Сначала запросите этот документ и дождитесь подсказки Алисы.')
                 if document not in progress['opened']:
-                    early = list(self.steps).index(progress['step']) < list(self.steps).index(self.requests[document]['home'])
+                    early = document in parcel_hints.DOSSIERS or list(self.steps).index(progress['step']) < list(self.steps).index(self.requests[document]['home'])
                     self._open(progress, [document], early)
                     progress['done'].append(event)
                     progress['results'][event] = 'Открыли конверт ' + HINT_PACKETS[document]['label'] + '.'
@@ -683,7 +689,7 @@ class Rehearsal:
                     response_sequence=self._request_trade_documents(progress)
                     progress['chat']+=self._sequence_messages(response_sequence,progress['step'])
                     documents=None
-                elif request['id'] in ('check_pei', 'expertise'):
+                elif request['id'] in parcel_hints.REQUEST_DOCUMENTS:
                     response_sequence = [self._parcel_clue(request['id'], progress)]
                     progress['chat'] += self._sequence_messages(response_sequence, progress['step'])
                     documents = None
@@ -711,6 +717,9 @@ class Rehearsal:
                     progress['done'].append('archive_request')
                     record = next(e for e in self.steps['theft']['actions'] if e['id'] == 'archive_request')
                     progress['results']['archive_request'] = record['result']
+            elif action == 'dossier' and body.get('document') in parcel_hints.DOSSIERS:
+                response_sequence = [self._parcel_clue(body['document'], progress)]
+                progress['chat'] += self._sequence_messages(response_sequence, progress['step'])
             elif action == 'dossier':
                 doc = body.get('document')
                 if doc not in {'pei', 'hua', 'he', 'qi'}:
@@ -802,12 +811,14 @@ class Rehearsal:
                 hint_document = parcel_hints.requested_document(query)
                 if hint_document:
                     try:
-                        turn = self._parcel_clue(hint_document, progress)
+                        if hint_document == 'check_he':
+                            reply_sequence = self._request_he_check(progress)
+                        else:
+                            reply_sequence = [self._parcel_clue(hint_document, progress)]
                     except ValueError as exc:
                         quick_reply = answer(str(exc))
                     else:
-                        reply_sequence = [turn]
-                        quick_reply = answer(turn['text'])
+                        quick_reply = answer(reply_sequence[-1]['text'] if reply_sequence else 'Конверт с ресторанным счётом уже получен.')
                         self._save(db, progress)
                 elif prepared:
                     reply_speaker, message, recording = prepared
@@ -841,10 +852,6 @@ class Rehearsal:
                     quick_reply=answer('Сначала получите жалобу с квитанцией из посылки со свадебным даром Софи. Затем можно будет обсудить её содержание.')
                 elif later and not contact_known(later,progress):
                     quick_reply=answer('В полученных материалах этот человек пока не появляется. Продолжим по найденным документам; новых собеседников предложу, когда появится основание к ним обратиться.')
-                elif later and any(word in query for word in ['досье','кто такой','расскажи о']):
-                    self._open(progress,[later])
-                    self._save(db,progress)
-                    quick_reply=answer('Линвэнь передаёт запрошенное досье. Откройте его в полученных материалах; сведения о человеке ещё не являются доказательством его вины.')
                 elif later and not any(word in query for word in ['провер','алиби','сравн']) and any(word in query for word in ['расспрос','опрос','спроси','послуш','показани','свяж','поговор','позов','вызов','повтор','включи']):
                     recording=CONTACTS[later]['clip']
                     meta=self.content.clips[recording]

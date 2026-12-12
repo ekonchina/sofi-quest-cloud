@@ -129,7 +129,8 @@ function nativeVoiceBeats(beats) {
   }
   for(const b of beats){
     const alice=b.id.startsWith('alice_');
-    if(alice||b.kind==='clip'||['herald_opening','chancellery_reply','chancellery_sample_reply','informant_butterfly','informant_complaint_parcel','informant_workshop_full','informant_trade_documents','informant_trade_hide','informant_trade_repeat'].includes(b.id)||b.kind==='pause'){
+    const recordedCharacter=b.kind==='speech'&&b.recording_ready===true&&b.id!=='xie_lian_blessing';
+    if(alice||b.kind==='clip'||recordedCharacter||b.kind==='pause'){
       group.push(b);
     }else if(b.kind==='wait'){
       flush();result.push(b);

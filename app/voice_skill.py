@@ -11,7 +11,7 @@ from . import parcel_hints
 from .packages import HINT_PACKETS
 from .dialog import answer
 from .friends_gifts import OBSOLETE_AUDIO
-from .scenes import SPEECH
+from .scenes import SPEECH, LATE_SCENE_RECORDINGS, final_letter
 from .document_answers import IDENTITY_REPLY, PRESENTED_RIGHTS_REPLY, TICKET_REPLY, RECIPIENT_REPLY, PACKAGE_REPLY, document_answer
 
 DOCUMENT_RECORDINGS = {
@@ -140,6 +140,8 @@ class StationSkill:
         keys = body['keys']
         launch = body.get('auto_launch') is True
         if isinstance(keys, list):
+            if 'alice_final_letter' in keys and 'message10' not in self.app.station_game.state()['progress']['opened']:
+                raise ValueError('Сначала найдите и откройте конверт с письмом Се Ляня.')
             for document in HINT_PACKETS:
                 if 'alice_parcel_' + document in keys and not parcel_hints.available(document, self.app.station_game.state()['progress']):
                     raise ValueError('Сначала получите след, который ведёт к этому конверту.')
@@ -154,6 +156,9 @@ class StationSkill:
         return self.queue(body['id'], keys, launch)
 
     def pieces(self, key):
+        if key == 'alice_final_letter':
+            text = final_letter(self.app.cfg.root)
+            return [(text, text, len(text))]
         if key.startswith('alice_parcel_') and key.removeprefix('alice_parcel_') in HINT_PACKETS:
             text = HINT_PACKETS[key.removeprefix('alice_parcel_')]['alice_hint']
             return [(text, text, len(text))]
@@ -182,10 +187,19 @@ class StationSkill:
             if not all(re.fullmatch(r'dialogs-upload/[\w-]+/[\w.-]+\.opus', resource) for resource in resources):
                 raise ValueError('Запись информатора ещё не подключена к навыку.')
             return [('Информатор.', f'<speaker audio="{resource}">', 0) for resource in resources]
-        if key in ('herald_opening', 'chancellery_reply', 'chancellery_sample_reply', 'informant_complaint_parcel', 'informant_workshop_full', 'informant_trade_documents', 'informant_trade_hide', 'informant_trade_repeat') or key in DOCUMENT_RECORDINGS.values():
-            links = json.loads((self.app.cfg.runtime / 'scene-sounds.json').read_text())
+        if key == 'xie_lian_blessing':
+            raise ValueError('Поздравление читает ведущая.')
+        if (key in SPEECH and SPEECH[key].get('recording_ready')) or key in DOCUMENT_RECORDINGS.values():
+            source = self.app.cfg.runtime / 'scene-sounds.json'
+            links = json.loads(source.read_text()) if source.is_file() else {}
             resource = links.get(key, '')
             title = SPEECH[key]['speaker'] if key in SPEECH else 'Ответ по документам'
+            if not resource and (key in LATE_SCENE_RECORDINGS or key.startswith(('answer_', 'late_'))
+                                 or key in ('informant_terrace_gift', 'informant_he_check')):
+                if key not in SPEECH:
+                    raise ValueError('Запись ответа ещё не подключена к навыку.')
+                text = SPEECH[key]['text']
+                return [(text, text, len(text))]
         elif key in self.app.content.clips:
             resource = self.app.content.sounds.get(key, '')
             title = self.app.content.clips[key]['role']
@@ -207,7 +221,7 @@ class StationSkill:
             recordings = {}
             for key, (_, tag, _) in parts:
                 if tag.startswith('<speaker audio=') and tag not in recordings:
-                    if key in ('herald_opening', 'chancellery_reply'):
+                    if key in SPEECH:
                         manifest = self.app.cfg.root / 'app/assets/scene-speech/manifest.json'
                         seconds = json.loads(manifest.read_text())['speech'][key]['duration_seconds']
                     else:
