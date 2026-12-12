@@ -20,6 +20,8 @@ from .contacts import PEI_RECORDED_ONLY,SAMPLE_REPLY,pei_contact_intent,vague_do
 from .study_questions import study_questions
 from .late_investigation import OBSERVATION_REPLY, KEEPER_STATEMENT, event_blockers, inquiry_reply, late_answer, late_questions, repair_request_papers
 from .request_availability import available_requests, request_available, repair_premature_requests
+from . import parcel_hints
+from .packages import HINT_PACKETS
 from .contact_availability import CONTACTS, contact_known, available_contacts, named_later_contact
 from .complaint_parcel import repair_legacy_parcel, trade_request
 from .friends_gifts import migrate_friends_gifts, OBSOLETE_AUDIO, GIFT_ORIGIN, gift_requester_question
@@ -298,6 +300,10 @@ class Rehearsal:
         pei_hint_allowed=('find_pei' in progress['optional_hints'] and 'incident' in progress['opened']
                           and self.steps[progress['step']]['chapter']>1)
         optional_ids=set()
+        for document in ('check_pei', 'expertise'):
+            if ('request:' + document in progress['done'] and document not in progress['opened']
+                    and parcel_hints.available(document, progress)):
+                optional_ids.add('find_' + document)
         if pei_hint_allowed and 'pei' not in progress['opened']:optional_ids.add('find_pei')
         if self.steps[progress['step']]['chapter']>1:
             if {'archive_pass','false_pass'}<=set(progress['opened']) and 'seals' not in progress['done']:
@@ -452,6 +458,15 @@ class Rehearsal:
                                          'new_documents':[],'place':'Запрос отправлен · конверт за картиной'})
         return [self._speech_turn('informant_trade_documents'), self._speech_turn('informant_trade_hide')]
 
+    def _parcel_clue(self, document, progress):
+        if not parcel_hints.available(document, progress):
+            reason = 'Сначала получите журнал архива.' if document == 'check_pei' else 'Сначала найдите бабочку и рекламу.'
+            raise ValueError(reason)
+        marker = 'request:' + document
+        if document != 'hua' and marker not in progress['done']:
+            progress['done'].append(marker)
+        return parcel_hints.clue_turn(document, self.station_mode)
+
     def _request_he_check(self, progress):
         if not request_available(self.requests['check_he'], progress):
             raise ValueError('Сначала выслушайте Хэ Сюаня.')
@@ -555,6 +570,18 @@ class Rehearsal:
                 self._receive_workshop_register(progress)
             elif action == 'event' and body.get('event')=='find_trade_documents':
                 self._receive_trade_documents(progress)
+            elif action == 'event' and body.get('event') in ('find_check_pei', 'find_expertise'):
+                event = body['event']
+                document = event.removeprefix('find_')
+                if 'request:' + document not in progress['done'] or not parcel_hints.available(document, progress):
+                    raise ValueError('Сначала запросите этот документ и дождитесь подсказки Алисы.')
+                if document not in progress['opened']:
+                    early = list(self.steps).index(progress['step']) < list(self.steps).index(self.requests[document]['home'])
+                    self._open(progress, [document], early)
+                    progress['done'].append(event)
+                    progress['results'][event] = 'Открыли конверт ' + HINT_PACKETS[document]['label'] + '.'
+                    progress['receipts'].append({'step': progress['step'], 'event': event, 'documents': [document],
+                                                 'new_documents': [document], 'place': HINT_PACKETS[document]['place']})
             elif action == 'event' and body.get('event')=='find_he_check':
                 self._receive_he_check(progress)
             elif action == 'event' and body.get('event')=='find_pei':
@@ -568,7 +595,7 @@ class Rehearsal:
                     progress['results']['find_hua_dossier']='Досье Хуа Чэна получено из конверта 3.5.'
                     progress['receipts'].append({'event':'find_hua_dossier','step':progress['step'],
                                                  'documents':['hua'],'new_documents':['hua'],
-                                                 'place':'Конверт 3.5 в коробке доставки информатора'})
+                                                 'place':HINT_PACKETS['hua']['place']})
             elif action == 'event' and body.get('event')=='archive_sample':
                 self._receive_archive_sample(progress)
             elif action == 'event' and body.get('event')=='seals':
@@ -615,6 +642,9 @@ class Rehearsal:
                     progress['done'].append(event['id'])
                     if event['result']:
                         progress['results'][event['id']] = event['result']
+                    if event['id'] == 'find2' and 'hua' not in progress['opened']:
+                        response_sequence = [self._parcel_clue('hua', progress)]
+                        progress['chat'] += self._sequence_messages(response_sequence, progress['step'])
                 if step['id'] == 'theft' and event['id'] == 'case' and 'blessing_record' not in progress['done']:
                     progress['done'].append('blessing_record')
                     progress['results']['blessing_record'] = 'Справка о свитке и пропаже получена внутри посылки 2.1 вместе с журналом посещений архива.'
@@ -653,6 +683,10 @@ class Rehearsal:
                     response_sequence=self._request_trade_documents(progress)
                     progress['chat']+=self._sequence_messages(response_sequence,progress['step'])
                     documents=None
+                elif request['id'] in ('check_pei', 'expertise'):
+                    response_sequence = [self._parcel_clue(request['id'], progress)]
+                    progress['chat'] += self._sequence_messages(response_sequence, progress['step'])
+                    documents = None
                 elif request['id']=='check_he':
                     response_sequence=self._request_he_check(progress)
                     if response_sequence:progress['chat']+=self._sequence_messages(response_sequence,progress['step'])
@@ -693,7 +727,7 @@ class Rehearsal:
                     progress['results']['find_hua_dossier']='Досье Хуа Чэна получено из конверта 3.5.'
                     progress['receipts'].append({'event':'find_hua_dossier','step':progress['step'],
                                                  'documents':['hua'],'new_documents':['hua'],
-                                                 'place':'Конверт 3.5 в коробке доставки информатора'})
+                                                 'place':HINT_PACKETS['hua']['place']})
             elif action == 'note':
                 value = body.get('text')
                 if not isinstance(value, str) or not value.strip() or len(value) > 3000:
@@ -765,7 +799,17 @@ class Rehearsal:
                 later=named_later_contact(text)
                 query=normalize(text)
                 prepared = late_answer(text, progress)
-                if prepared:
+                hint_document = parcel_hints.requested_document(query)
+                if hint_document:
+                    try:
+                        turn = self._parcel_clue(hint_document, progress)
+                    except ValueError as exc:
+                        quick_reply = answer(str(exc))
+                    else:
+                        reply_sequence = [turn]
+                        quick_reply = answer(turn['text'])
+                        self._save(db, progress)
+                elif prepared:
                     reply_speaker, message, recording = prepared
                     if recording and not self.station_mode:
                         reply_speech = recording

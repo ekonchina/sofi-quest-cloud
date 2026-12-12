@@ -52,7 +52,7 @@ window.QuestRehearsalMaterials = (() => {
       if(receipt.request==='archive_sample'&&step.actions.some(a=>a.id==='archive_sample'&&data.progress.done.includes(a.id)))continue;
       const request=data.catalog.requests.find(r=>r.id===receipt.request);
       const envelopeNumber={check_pei:'2.3',check_hua:'3.8',expertise:'3.9',check_qi:'6.7'}[request.id];
-      batches.push({title:request.label,game_title:envelopeNumber?`Конверт ${envelopeNumber} · ${request.label}`:(request.game_label||request.game_title||request.display_label||request.label),recipient:request.id==='expertise'?'Элиза → вся группа':'Вся группа',documents:receipt.documents,items:[],place:receipt.place||(envelopeNumber?'Коробка доставки информатора':receipt.new_documents.length?'Получено по конкретному запросу':'Уже было на руках · повторно не выдаём')});
+      batches.push({title:request.label,game_title:envelopeNumber?`Конверт ${envelopeNumber} · ${request.label}`:(request.game_label||request.game_title||request.display_label||request.label),recipient:request.id==='expertise'?'Элиза → вся группа':'Вся группа',documents:receipt.documents,items:[],place:data.catalog.deliveries['find_'+request.id]?.[0]?.place||receipt.place||(envelopeNumber?'Коробка доставки информатора':receipt.new_documents.length?'Получено по конкретному запросу':'Уже было на руках · повторно не выдаём')});
     }
     if(!batches.length)return '';
     return `<h3>${studying||readEnvelope?'Материалы для изучения':'Что получили на этом этапе'}</h3>${batches.map(d=>{

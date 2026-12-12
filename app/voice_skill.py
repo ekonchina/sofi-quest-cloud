@@ -7,6 +7,8 @@ import time
 from urllib.request import Request, urlopen
 
 from .content import normalize
+from . import parcel_hints
+from .packages import HINT_PACKETS
 from .dialog import answer
 from .friends_gifts import OBSOLETE_AUDIO
 from .scenes import SPEECH
@@ -137,6 +139,10 @@ class StationSkill:
     def queue_from_panel(self, body):
         keys = body['keys']
         launch = body.get('auto_launch') is True
+        if isinstance(keys, list):
+            for document in HINT_PACKETS:
+                if 'alice_parcel_' + document in keys and not parcel_hints.available(document, self.app.station_game.state()['progress']):
+                    raise ValueError('Сначала получите след, который ведёт к этому конверту.')
         if self.app.cfg.cloud_mode and not self.readiness()['connected']:
             # A single call can both reach the Station and deliver the first words.
             # No progress is recorded by queueing them. Only the Station can claim them.
@@ -148,6 +154,9 @@ class StationSkill:
         return self.queue(body['id'], keys, launch)
 
     def pieces(self, key):
+        if key.startswith('alice_parcel_') and key.removeprefix('alice_parcel_') in HINT_PACKETS:
+            text = HINT_PACKETS[key.removeprefix('alice_parcel_')]['alice_hint']
+            return [(text, text, len(text))]
         if key.startswith('pause:') and key[6:] in ('8000', '3000'):
             duration = int(key[6:])
             tag = ' '.join(['sil <[4000]>'] * 2) if duration == 8000 else 'sil <[3000]>'

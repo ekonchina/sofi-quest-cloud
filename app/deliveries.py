@@ -1,5 +1,5 @@
 """Кто получает что: игровые бумаги отдельно от физического содержимого."""
-from .packages import package_label, game_package_label
+from .packages import HINT_PACKETS, package_label, game_package_label
 
 ITEMS = {
     'red_robe': {'title':'Красный халат для Софи', 'kind':'fabric'},
@@ -61,7 +61,9 @@ DELIVERIES = {
     'find_pei':[delivery(package_label('2.2'),'Вся группа',['pei'],place='Внутри найденного конверта с досье')],
     'find1':[delivery(package_label('3.1'),'Софи, затем вся группа',['false_pass','archive_pass','stub'],['bookmark'])],
     'find2':[delivery(package_label('3.3'),'Софи и Элиза',['tag'],['butterfly'],place='За подушками рыжего дивана в большой комнате; отдельный запечатанный свёрток')],
-    'find_hua_dossier':[delivery(package_label('3.5'),'Вся группа',['hua'],place='Отдельный конверт в коробке доставки информатора')],
+    'find_hua_dossier':[delivery(package_label('3.5'),'Вся группа',['hua'],place=HINT_PACKETS['hua']['place'])],
+    'find_check_pei':[delivery(package_label('2.3'),'Вся группа',['check_pei'],place=HINT_PACKETS['check_pei']['place'])],
+    'find_expertise':[delivery(package_label('3.9'),'Элиза → вся группа',['expertise'],place=HINT_PACKETS['expertise']['place'])],
     'uv':[delivery('Результат осмотра амулетом','Элиза → вся группа',items=['butterfly17'],place='На обороте предмета')],
     'find3':[delivery('Подарочная посылка № 3','Софи → вся группа',['complaint'],['mosaic'],place='Раскраска внутри; жалоба с квитанцией в отдельном запечатанном кармане')],
     'find4':[delivery('Подарок № 4','Софи',items=['linen'])],

@@ -209,6 +209,10 @@ OPTIONAL_ACTIONS[-1]['game_label']='Нашли и открыли конверт 
 OPTIONAL_ACTIONS.append(event('find_he_check','Нашли и открыли конверт с ресторанным счётом',['check_he','he_receipt'],'Получены ресторанный счёт и справка: сравните заказ и время.'))
 OPTIONAL_ACTIONS[-1]['display_label']='Нашли и открыли '+package_label('3.7')
 OPTIONAL_ACTIONS[-1]['game_label']='Нашли и открыли конверт с ресторанным счётом'
+OPTIONAL_ACTIONS.extend([
+    event('find_check_pei', 'Нашли конверт с проверкой показаний Пэй Мина', ['check_pei']),
+    event('find_expertise', 'Нашли конверт с заключением эксперта о бабочке', ['expertise']),
+])
 OPTIONAL_ACTIONS.append(event('find_trade_documents','Нашли и открыли конверт с торговыми документами',['ledger','preorder'],'Копии торговой книги и объявления получены из конверта за картиной.'))
 OPTIONAL_ACTIONS.append(event('find_hua_dossier','Открыли отдельный конверт с досье Хуа Чэна',['hua'],'Досье Хуа Чэна получено из конверта 3.5.'))
 for request in REQUESTS:
