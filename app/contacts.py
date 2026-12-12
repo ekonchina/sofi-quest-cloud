@@ -15,6 +15,8 @@ def pei_contact_intent(text,history,heard):
     query=normalize(text)
     named=bool(re.search(r'\bп[эе][йи]?\s*(?:мин|вин)[а-я]*\b',query))
     if named and any(word in query for word in ['повтори','повторить','еще раз','включи сообщение','включи запись']):return 'repeat'
+    if named and re.search(r'\bд?опрос(?:ить|и|ите|им)\b', query):
+        return 'call'
     if named and any(word in query for word in ['расспрос','свяж','позов','вызов','поговор','связать','связаться']):return 'call'
     if any(word in query for word in ['проверь','проверить','проверим','проверк','показан','алиби','досье','кто такой','расскажи о']):return None
     addressed=bool(re.match(r'\s*п[эе][йи]?\s*мин[а-я]*\s*[,!:]',text.lower()))
