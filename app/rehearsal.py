@@ -376,7 +376,7 @@ class Rehearsal:
                     question['status']='recording'
                     question['status_label']='Ответ персонажа записан'
         return {'progress': progress, 'catalog': self.catalog, 'game': game, 'optional_actions':optional,
-                'phone_audio': self.cfg.cloud_mode,
+                'phone_audio': False,
                 'available_contacts':available_contacts(progress),
                 'study_questions':questions, 'event_blockers':event_blockers(progress),
                 'available_requests':available_requests(self.catalog['requests'],progress),

@@ -313,7 +313,9 @@ class Handler(BaseHTTPRequestHandler):
                     return
             if path == "/api/skill/readiness":
                 skill = self.app.station_skill
-                return self._json({"connected": self.app.cfg.cloud_mode or time.time() - skill.relay_online < 45,
+                if self.app.cfg.cloud_mode:
+                    return self._json(skill.readiness())
+                return self._json({"connected": time.time() - skill.relay_online < 45,
                                    "last_request": skill.last_request, "station_seen_at": skill.station_seen_at})
             if path.startswith("/api/skill/status/"):
                 return self._json(self.app.station_skill.status(path.rsplit("/", 1)[1]))
@@ -444,7 +446,10 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json({"ok": True}, extra={"Set-Cookie": "quest_session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0"})
             if path == "/api/action":
                 return self._json({"game": self.app.action(body)})
+            if path == "/api/skill/check":
+                return self._json(self.app.station_skill.check_connection())
             if path == "/api/skill/queue":
+                self.app.station_skill.require_connection()
                 return self._json(self.app.station_skill.queue(body["id"], body["keys"], body.get("auto_launch") is True))
             if path == "/api/skill/stop":
                 return self._json(self.app.station_skill.stop(body["id"]))
@@ -458,6 +463,8 @@ class Handler(BaseHTTPRequestHandler):
                 game = self.app.station_game if path.startswith("/api/station/") else self.app.rehearsal
                 operation = path.split("/", 3)[-1]
                 if operation == "action":
+                    if path.startswith('/api/station/') and body.get('action') in ('navigate', 'event', 'listen'):
+                        self.app.station_skill.require_connection()
                     return self._json(game.action(body))
                 if operation == "ask":
                     return self._json(game.ask(body.get("text")))

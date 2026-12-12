@@ -3,7 +3,6 @@
   let data, panel = 'collection', openedStep = null, playingClip = null, speechPreview = null, asking = false, actionBusy = false, active = false;
   const el = id => document.getElementById(id);
   const station = window.location?.pathname === '/station';
-  let phonePlayback = false;
   let pendingStationStep = null;
   const gamePath = station ? 'station' : 'rehearsal';
   const sceneOutput = station ? new SkillPlayback({autoLaunch:true}) : null;
@@ -72,7 +71,7 @@
     const s=step(),position=data.catalog.steps.indexOf(s);
     const unfinished=s.actions.some(a=>!data.progress.done.includes(a.id));
     const running=['playing','waiting','pausing'].includes(scenePlayer.state.status);
-    el('test-next').disabled=actionBusy||((unfinished||running)&&!canConfirmOpening())||(s.id==='fraud'&&!complaintReady())||position===data.catalog.steps.length-1;
+    el('test-next').disabled=(station&&!questStation.connected)||actionBusy||((unfinished||running)&&!canConfirmOpening())||(s.id==='fraud'&&!complaintReady())||position===data.catalog.steps.length-1;
     el('test-next-when').textContent='Дальше, когда: '+s.next_when;
     if(['find3','find4'].includes(s.id)) el('test-next').textContent='Продолжить →';
     else if(el('test-next').textContent==='Продолжить →') el('test-next').textContent='Дальше →';
@@ -86,13 +85,13 @@
   }
   function syncSceneState(state) {
     if(!data)return;
-    el('scene-status').textContent=station&&!phonePlayback&&state.status==='playing'?'Пульт передаёт сцену в навык. Следующая часть прозвучит автоматически.':state.message||(station?'':'Можно прочитать сцену или разыграть её со звуком.');
+    el('scene-status').textContent=station&&state.status==='playing'?'Пульт передаёт сцену в навык. Следующая часть прозвучит автоматически.':state.message||(station?'':'Можно прочитать сцену или разыграть её со звуком.');
     if(station&&state.status==='waiting'&&state.beat==='wait:archive_request'){
       el('scene-status').textContent='Катя, произнеси запрос вслух. Если Станция не услышала, ведущая может нажать «Отправили запрос в канцелярию».';
     }
     const running=['playing','waiting','pausing'].includes(state.status);
     if(state.status==='playing'){audio.pause();window.speechSynthesis?.cancel();}
-    const missing=(!station||phonePlayback)&&data.scenes[step().id].some(b=>b.kind==='speech'&&(b.recording_ready===false||!b.url));
+    const missing=!station&&data.scenes[step().id].some(b=>b.kind==='speech'&&(b.recording_ready===false||!b.url));
     const complaintLocked=step().id==='fraud'&&!complaintReady();
     if(missing&&!running)el('scene-status').textContent='Для новых реплик ещё нет записи. Готовые реплики можно слушать по отдельности.';
     if(complaintLocked&&!running)el('scene-status').textContent='Сначала получите жалобу из посылки со свадебным даром Софи. Подтвердите её получение на предыдущем шаге.';
@@ -109,7 +108,7 @@
     document.querySelectorAll('[data-opening-event],[data-archive-request]').forEach(button=>{
       const event=button.dataset.event,index=step().actions.findIndex(a=>a.id===event);
       const locked=step().actions.slice(0,index).some(a=>!data.progress.done.includes(a.id));
-      button.disabled=data.progress.done.includes(event)||locked||!eventAllowed(event)||actionBusy||(running&&!(state.status==='waiting'&&state.beat==='wait:'+event));
+      button.disabled=(station&&!questStation.connected)||data.progress.done.includes(event)||locked||!eventAllowed(event)||actionBusy||(running&&!(state.status==='waiting'&&state.beat==='wait:'+event));
     });
     syncNext();
   }
@@ -129,15 +128,6 @@
     el('test-study-question-list').innerHTML=questions.map(q=>`<li class="study-question"><div><p class="study-question-text">${esc(q.question)}</p><p class="study-question-recipient">Кому: ${esc(q.recipient)}</p><small class="study-question-status">${esc(q.status_label)}</small>${q.answer_text?`<div class="study-question-answer"><small>${q.status==='recording'?'Ответ · готовая запись':'Ответ · озвучка TODO'}</small><p>${esc(q.answer_text)}</p></div>`:''}</div><button type="button" data-study-question="${esc(q.id)}" aria-label="Спросить: ${esc(q.question)}" ${asking||actionBusy?'disabled':''}>Спросить</button></li>`).join('');
   }
   function render() {
-    phonePlayback = station && !!data.phone_audio;
-    scenePlayer.callbacks.output = phonePlayback ? null : sceneOutput;
-    chatPlayer.callbacks.output = phonePlayback ? null : previewOutput;
-    if(phonePlayback){
-      el('connection-note').textContent='Android-пульт и игровой сервер работают через Render. Прогресс хранится в постоянной базе; Mac во время игры не нужен. Записи звучат на телефоне.';
-      el('playback-mode-title').textContent='Игра на Android';
-      el('scene-help').textContent='Нажми «Начать игру». Записи прозвучат на телефоне; после выдачи свёртков подтверди это в пульте. Пульт сохранит порядок сцены и паузы. Вопросы Алисе можно написать в чате.';
-      el('test-speak').parentElement.lastChild.textContent=' Воспроизводить готовые записи ответов на телефоне';
-    }
     const s = step(), p = data.progress, steps = data.catalog.steps, position = steps.indexOf(s);
     const changed = openedStep !== s.id;
     if (changed) { stopAudio(); playingClip = null;speechPreview=null; audio.removeAttribute('src');audio.hidden=true;audio.load();sceneAudio.removeAttribute('src');sceneAudio.load();openedStep = s.id; }
@@ -262,6 +252,7 @@
     requestAnimationFrame(fitChat);
   }
   async function action(action, fields={}) {
+    if(station&&!questStation.connected&&['event','navigate','listen'].includes(action)){toast('Сначала проверьте связь с Алисой.');return false;}
     if(action==='request'&&!requestAllowed(fields.request))return false;
     if(action==='event'&&!eventAllowed(fields.event)){toast(data.event_blockers?.[fields.event]||'Сначала получите документы для этого действия.');return false;}
     if(actionBusy) return false;
@@ -320,7 +311,7 @@
     audio.pause();window.speechSynthesis?.cancel();
     chatSequence=sequence;speechPreview=null;playingClip=null;
     audio.hidden=false;el('test-clip-block').hidden=false;el('test-clip-block').open=true;
-    await chatPlayer.run(station&&!phonePlayback?nativeVoiceBeats(sequence):sequence);
+    await chatPlayer.run(station?nativeVoiceBeats(sequence):sequence);
   }
   async function ask(text, {prepared=false}={}) {
     if(asking) return;asking=true;el('test-ask').disabled=true;el('test-ask').textContent='Алиса отвечает…';
@@ -339,18 +330,16 @@
       if(!active)return;
       if(data.progress.step===questionStep && !result.waiting && (el('test-speak').checked || (prepared && result.sequence?.some(turn=>turn.kind==='speech'&&turn.recording_ready)))) {
         if(prepared) {
-          if(station&&result.document_recording&&!phonePlayback)await previewOutput.play('/skill/'+result.document_recording);
-          else if(station&&result.document_recording)await playChatSequence([{id:result.document_recording,kind:'speech',url:'/api/rehearsal/speech/'+result.document_recording,recording_ready:true,speaker:'Ответ по документам'}]);
+          if(station&&result.document_recording)await previewOutput.play('/skill/'+result.document_recording);
           else if(result.sequence?.some(turn=>turn.clip==='A10'))await playChatSequence(result.sequence.filter(turn=>turn.kind==='cue'||turn.clip==='A10'));
           else if(result.sequence?.some(turn=>turn.kind==='speech'&&turn.recording_ready))await playChatSequence(result.sequence);
           else if(result.clip==='A10')await play('A10');
         }
-        else if(station&&result.document_recording&&!phonePlayback)await previewOutput.play('/skill/'+result.document_recording);
-        else if(station&&result.document_recording)await playChatSequence([{id:result.document_recording,kind:'speech',url:'/api/rehearsal/speech/'+result.document_recording,recording_ready:true,speaker:'Ответ по документам'}]);
+        else if(station&&result.document_recording)await previewOutput.play('/skill/'+result.document_recording);
         else if(result.sequence)await playChatSequence(result.sequence);
         else if(result.speech) {if(data.chat_speech?.[result.speech]?.url)await previewSpeech(result.speech);}
         else if(result.clip) await play(result.clip);
-        else if((!station||phonePlayback)&&!result.todo&&window.speechSynthesis) {if(scenePlayer.state.status==='waiting'){audio.pause();window.speechSynthesis.cancel();}else stopAudio();const utterance=new SpeechSynthesisUtterance(result.response.text);utterance.lang='ru-RU';const voice=speechSynthesis.getVoices().find(v=>v.lang.startsWith('ru'));if(voice)utterance.voice=voice;speechSynthesis.speak(utterance); }
+        else if(!station&&!result.todo&&window.speechSynthesis) {if(scenePlayer.state.status==='waiting'){audio.pause();window.speechSynthesis.cancel();}else stopAudio();const utterance=new SpeechSynthesisUtterance(result.response.text);utterance.lang='ru-RU';const voice=speechSynthesis.getVoices().find(v=>v.lang.startsWith('ru'));if(voice)utterance.voice=voice;speechSynthesis.speak(utterance); }
       }
       el('test-messages').scrollTop=el('test-messages').scrollHeight;
     } catch(e) { toast(e.message); }
@@ -362,7 +351,7 @@
   }
   function sceneBeats(){
     const beats=data.scenes[step().id];
-    if(!station||phonePlayback)return beats;
+    if(!station)return beats;
     return nativeVoiceBeats(beats);
   }
   function startPendingStationScene() {
@@ -470,14 +459,14 @@
   el('reset-confirm').addEventListener('click',async()=>{stopAudio();if(await action('reset')){el('reset-dialog').close();showPanel('collection');toast(station?'Можно начинать новую игру.':'Новый тест начат.');}});
   if(station){
     document.body.classList.add('station-mode');
+    document.querySelector('.rehearsal-layout').inert=true;
     el('station-read').addEventListener('click',()=>scenePlayer.complete(el('station-read').dataset.event));
     el('station-connection').hidden=false;
     el('station-actions').append(el('scene-run'),el('scene-stop'));
     el('playback-mode-label').textContent='ВЕЧЕР С УЧАСТНИЦАМИ';
     el('playback-mode-title').textContent='Игра через навык Алисы';
-    el('scene-help').textContent=phonePlayback
-      ? 'Нажми «Начать игру». Записи прозвучат на телефоне. После глашатая подтверди выдачу свёртков в пульте.'
-      : 'Нажми «Начать игру». Пульт вызовет навык через сценарий «Квест Софи». После глашатая подтверди выдачу свёртков на Mac. Пульт сам передаст все части сцены. В открытом навыке можно задавать вопросы.';
+    el('scene-help').textContent='После проверки связи нажмите «Начать игру». Станция откроет навык, и Алиса начнёт вступление. Вопросы задавайте вслух.';
+    el('connection-note').textContent='Пульт запускает сценарий «Квест Софи». В Яндекс Диалогах у навыка должен быть указан адрес обработчика из настроек пульта.';
     el('test-reset').textContent='Начать игру заново';
     el('reset-dialog').querySelector('h2').textContent='Начать игру заново?';
     el('reset-dialog').querySelector('p').textContent='Сбросится прогресс этого вечера, включая документы и чат.';
@@ -487,12 +476,35 @@
     el('test-speak').checked=true;
     el('station-settings').hidden=true;
     let checking=false, lastVoiceRequest=0;
+    const checkButton=el('station-check');
+    function showConnection(r){
+      questStation.connected=r.connected===true;
+      const gameLayout=document.querySelector('.rehearsal-layout');
+      if(gameLayout)gameLayout.inert=!questStation.connected;
+      checkButton.hidden=r.checking===undefined||questStation.connected;
+      checkButton.disabled=!!r.checking;
+      checkButton.textContent=r.checking?'Ждём ответа Станции…':'Проверить связь с Алисой';
+      el('station-status').textContent=r.connected?'Навык «Небесная канцелярия» на связи. Вопросы можно задавать Станции вслух.':
+        r.checking?'Вызываем навык на Станции. Дождитесь ответа Алисы.':
+        r.message||'Включите Станцию, подключите её к Wi-Fi и нажмите «Проверить связь с Алисой».';
+      if(data)syncSceneState(scenePlayer.state);
+    }
+    let startingCheck=false;
+    checkButton.addEventListener('click',async()=>{
+      if(startingCheck)return;
+      startingCheck=true;
+      showConnection({checking:true});
+      try{showConnection(await api('skill/check',{}));}
+      catch(error){showConnection({checking:false,message:'Не удалось проверить связь. Проверьте интернет на телефоне и повторите попытку. '+error.message});}
+      finally{startingCheck=false;}
+    });
     async function checkOutput(){
-      if(checking)return;
+      if(checking||startingCheck)return;
       checking=true;
       try{
         const r=await api('skill/readiness');
-        questStation.connected=r.connected;
+        if(startingCheck)return;
+        showConnection(r);
         if(active && data && !actionBusy && r.last_request>lastVoiceRequest){
           const before=data;
           const updated=await requestAPI('state');
@@ -507,10 +519,9 @@
             }
           }
         }
-        el('station-status').textContent=r.connected?(phonePlayback?'Пульт на связи с Render. Записи звучат на телефоне.':'Render готов. Пульт на связи с навыком.'):phonePlayback?'Ожидаю ответа сервера Render…':'Подключаю Mac к Render. После простоя это может занять около минуты.';
         startPendingStationScene();
         if(active&&data)syncSceneState(scenePlayer.state);
-      }catch(error){questStation.connected=false;el('station-status').textContent=error.message;if(data)syncSceneState(scenePlayer.state);}
+      }catch(error){if(!startingCheck)showConnection({checking:false,message:'Не удалось связаться с пультом. Проверьте интернет на телефоне и повторите проверку.'});}
       finally{checking=false;}
     }
     window.addEventListener('pagehide',()=>{sceneOutput.release();previewOutput.release();});

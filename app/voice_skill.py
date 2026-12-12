@@ -90,7 +90,47 @@ class StationSkill:
         self.last_request = 0
         self.relay_online = 0
         self.station_seen_at = 0
+        self.check_deadline = 0
+        self.ready_until = 0
+        self.check_error = ''
         self.relay_file = app.cfg.runtime / 'render-voice.json'
+
+    def readiness(self):
+        with self.lock:
+            now = time.monotonic()
+            if self.check_deadline and now >= self.check_deadline:
+                self.check_deadline = 0
+                self.check_error = 'Станция не ответила. Проверьте питание и Wi-Fi колонки. Скажите: «Алиса, запусти навык Небесная канцелярия». В Доме с Алисой проверьте, что сценарий «Квест Софи» вызывает этот навык на нужной колонке. В Яндекс Диалогах проверьте адрес обработчика навыка. Затем повторите проверку.'
+            return {'connected': now < self.ready_until, 'checking': bool(self.check_deadline),
+                    'message': self.check_error, 'last_request': self.last_request,
+                    'station_seen_at': self.station_seen_at}
+
+    def check_connection(self):
+        with self.lock:
+            status = self.readiness()
+            if status['checking'] or status['connected']:
+                return status
+            self._expire_activation()
+            if self.parts:
+                raise ValueError('Дождитесь передачи текущей реплики.')
+            if not self.app.cfg.skill_id or not self.app.cfg.yandex_token:
+                self.check_error = 'Для пульта нужно настроить ID навыка «Небесная канцелярия» и доступ к запуску сценариев Дома с Алисой.'
+                return self.readiness()
+            self.check_error = ''
+            self.check_deadline = time.monotonic() + 30
+            deadline = self.check_deadline
+        try:
+            self.app.transport.launch_quest()
+        except (ValueError, OSError) as exc:
+            with self.lock:
+                if self.check_deadline == deadline:
+                    self.check_deadline = 0
+                    self.check_error = str(exc) + ' Проверьте сценарий «Квест Софи» в Доме с Алисой и повторите проверку.'
+        return self.readiness()
+
+    def require_connection(self):
+        if self.app.cfg.cloud_mode and not self.readiness()['connected']:
+            raise ValueError('Сначала проверьте связь с Алисой на пульте.')
 
     def pieces(self, key):
         if key.startswith('pause:') and key[6:] in ('8000', '3000'):
@@ -188,6 +228,8 @@ class StationSkill:
         self.parts.clear()
         self.activation_deadline = None
         self.activation_error = message
+        self.ready_until = 0
+        self.check_error = message
 
     def _expire_activation(self):
         if self.activation_deadline is not None and time.monotonic() >= self.activation_deadline:
@@ -215,9 +257,6 @@ class StationSkill:
         game = self.app.station_game
         response = game.dialog.handle(payload, respond=self._reply)
         self.last_request = time.time()
-        client = str(payload.get('meta', {}).get('client_id', '')).lower()
-        if 'station' in client or 'yandexmini' in client:
-            self.station_seen_at = self.last_request
         return response
 
     def _reply(self, payload, key, started):
@@ -240,6 +279,20 @@ class StationSkill:
         }
         with self.lock:
             self._expire_activation()
+            # Only a request accepted by Dialog for this skill can acknowledge a check.
+            client = str(payload.get('meta', {}).get('client_id', '')).lower()
+            station = any(tag in client for tag in ('station', 'yandexmini', 'quasar'))
+            if station:
+                self.station_seen_at = time.time()
+                if self.check_deadline > time.monotonic() and (not cmd or get_next):
+                    self.check_deadline = 0
+                    self.check_error = ''
+                    self.ready_until = time.monotonic() + 300
+                    return answer('Небесная канцелярия на связи. Можете начать игру на телефоне.')
+                if self.ready_until > time.monotonic():
+                    self.ready_until = time.monotonic() + 300
+            if getattr(self.app.cfg, 'cloud_mode', False) and self.parts and not station and (not cmd or get_next):
+                return answer('Для этой сцены откройте навык на Станции.')
             if self.parts and (not cmd or get_next):
                 self.activation_deadline = None
                 self._cancel_timer()
@@ -256,7 +309,7 @@ class StationSkill:
         if not cmd:
             return answer('Небесная канцелярия на связи. Что хотите узнать?')
         if get_next:
-            return answer('Я на связи. Ведущая может выбрать сцену на Mac. А пока задайте мне вопрос по делу.')
+            return answer('Я на связи. Выберите сцену на пульте или задайте мне вопрос по делу.')
         game = self.app.station_game
         # Yandex may strip the skill invocation or include it in an already open session.
         if asks_for_blessing_record(cmd):

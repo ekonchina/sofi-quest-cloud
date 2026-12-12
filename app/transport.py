@@ -52,6 +52,6 @@ class Transport:
         except urllib.error.HTTPError as exc:
             raise ValueError(f"Яндекс отклонил запрос к умному дому (код {exc.code}).") from exc
         except (OSError, ValueError) as exc:
-            raise ValueError("Умный дом Яндекса не ответил. Проверь подключение Mac к интернету.") from exc
+            raise ValueError("Умный дом Яндекса не ответил. Попробуйте ещё раз.") from exc
         raise ValueError("Яндекс не подтвердил команду умного дома.")
 
